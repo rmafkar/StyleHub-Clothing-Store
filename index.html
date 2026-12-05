@@ -1,0 +1,762 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Discover everyday fashion at StyleHub. Explore men's clothing, women's clothing, accessories and featured collections.">
+
+    <meta name="theme-color" content="#182A35">
+
+    <title>StyleHub | Clothing for Everyday Plans</title>
+
+    <!-- Shared CSS for all website pages -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Shared JavaScript for all website pages -->
+    <script src="script.js" defer></script>
+    <script src="auth-ui.js" defer></script>
+    <link rel="stylesheet" href="stylehub-final-ui.css?v=32">
+    
+</head>
+
+<body class="home-page">
+
+    <!-- ==================================
+         HEADER AND NAVIGATION
+    =================================== -->
+
+    <header class="site-header" id="site-header">
+
+        <div class="header-container">
+
+            <!-- Brand Logo -->
+
+            <div class="site-logo">
+                <img src="images/stylehub-logo-round.png"
+                    alt="StyleHub Logo"
+                    class="site-logo-icon">
+
+                <span class="site-logo-text">
+                    STYLE<span class="logo-hub">HUB</span>
+                </span>
+            </div>
+        <!-- Mobile Menu Button -->
+            <button
+                type="button"
+                class="mobile-menu-toggle"
+                id="mobile-menu-toggle"
+                aria-label="Open navigation menu"
+                aria-controls="main-navigation"
+                aria-expanded="false">
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </button>
+
+            <!-- Main Navigation -->
+            <nav class="main-navigation"
+                 id="main-navigation"
+                 aria-label="Main Navigation">
+
+                <ul class="navigation-list">
+
+                    <li>
+                        <a href="index.html"
+                           class="nav-link active"
+                           aria-current="page">
+                            Home
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="about.html" class="nav-link">
+                            About Us
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="products.html" class="nav-link">
+                            Products
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="cart.html" class="nav-link">
+                            Cart
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="gallery.html" class="nav-link">
+                            Gallery
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="contact.html" class="nav-link">
+                            Contact Us
+                        </a>
+                    </li>
+
+                </ul>
+
+            </nav>
+
+            <!-- Customer Actions -->
+            <div class="header-actions">
+
+                <a href="cart.html"
+                   class="cart-link"
+                   aria-label="View shopping cart">
+
+                    <span class="cart-icon" aria-hidden="true">
+                        🛒
+                    </span>
+
+                    <span class="cart-count"
+                          id="cart-count"
+                          aria-label="Items in cart">
+                        0
+                    </span>
+
+                </a>
+
+                <a href="login.html"
+                   class="login-button">
+                    Login
+                </a>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <main id="main-content">
+
+        <!-- ==================================
+             HERO SECTION
+        =================================== -->
+
+        <section class="hero-section" id="home">
+
+            <div class="hero-container">
+
+                <!-- Hero Text -->
+                <div class="hero-content">
+
+                    <p class="hero-label">
+                        STYLEHUB • EVERYDAY FASHION
+                    </p>
+
+                    <h1 class="hero-title">
+                        Clothing for
+                        <span>Everyday Plans.</span>
+                    </h1>
+
+                    <p class="hero-description">
+                        Discover casual styles, everyday essentials
+                        and accessories designed to bring confidence
+                        and comfort to your personal style.
+                    </p>
+
+                    <div class="hero-buttons">
+
+                        <a href="products.html"
+                           class="btn btn-primary">
+                            Shop Products
+                        </a>
+
+                        <a href="gallery.html"
+                           class="btn btn-outline">
+                            View Gallery
+                        </a>
+
+                    </div>
+
+                    <div class="hero-bottom-text">
+                        <span class="hero-line"></span>
+                        <p>Explore the StyleHub Collection</p>
+                    </div>
+
+                </div>
+
+                <!-- Hero Image -->
+                <div class="hero-image-wrapper">
+
+                    <
+                        <img
+                            src="images/stylehub-hero.png"
+                            alt="Models wearing modern everyday fashion"
+                            loading="eager"
+                            fetchpriority="high"
+                        >
+
+
+                    <div class="hero-image-label">
+                        <span>STYLEHUB</span>
+                        <p>Everyday Collection</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================
+             SHOP BY CATEGORY
+        =================================== -->
+
+        <section class="category-section"
+                 id="categories"
+                 aria-labelledby="category-heading">
+
+            <div class="section-container">
+
+                <!-- Section Heading -->
+                <div class="section-heading">
+
+                    <div>
+                        <p class="section-label">
+                            FIND YOUR STYLE
+                        </p>
+
+                        <h2 id="category-heading">
+                            Shop by Category
+                        </h2>
+
+                        <p class="section-description">
+                            Explore our clothing collections and
+                            find the styles that suit you.
+                        </p>
+                    </div>
+
+                    <a href="products.html"
+                       class="section-link">
+                        Explore All Products
+                    </a>
+
+                </div>
+
+                <!-- Category Cards -->
+                <div class="category-grid">
+
+                    <!-- Men's Collection -->
+                    <article class="category-card">
+
+                        <a href="products.html?category=men"
+                           class="category-card-link">
+
+                            <div class="category-image">
+
+                                                            <img
+                                src="images/category-men.jpg"
+                                alt="Men's clothing collection"
+                                loading="lazy"
+>
+
+                            </div>
+
+                            <div class="category-content">
+
+                                <h3>Men</h3>
+
+                                <p>
+                                    Discover men's everyday essentials.
+                                </p>
+
+                                <span class="category-action">
+                                    Shop Collection
+                                </span>
+
+                            </div>
+
+                        </a>
+
+                    </article>
+
+
+                    <!-- Women's Collection -->
+                    <article class="category-card">
+
+                        <a href="products.html?category=women"
+                           class="category-card-link">
+
+                            <div class="category-image">
+
+                                <img
+                                    src="images/category-women.jpg"
+                                    alt="Women's clothing collection"
+                                    loading="lazy"
+                                    width="500"
+                                    height="600">
+
+                            </div>
+
+                            <div class="category-content">
+
+                                <h3>Women</h3>
+
+                                <p>
+                                    Explore stylish women's collections.
+                                </p>
+
+                                <span class="category-action">
+                                    Shop Collection
+                                </span>
+
+                            </div>
+
+                        </a>
+
+                    </article>
+
+
+                    <!-- Accessories Collection -->
+                    <article class="category-card">
+
+                        <a href="products.html?category=accessories"
+                           class="category-card-link">
+
+                            <div class="category-image">
+
+                                <img
+                                    src="images/category-accessories.jpg"
+                                    alt="Fashion accessories collection"
+                                    loading="lazy"
+                                    width="500"
+                                    height="600">
+
+                            </div>
+
+                            <div class="category-content">
+
+                                <h3>Accessories</h3>
+
+                                <p>
+                                    Complete your look with accessories.
+                                </p>
+
+                                <span class="category-action">
+                                    Shop Collection
+                                </span>
+
+                            </div>
+
+                        </a>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================
+             FEATURED PRODUCTS
+        =================================== -->
+
+        <section class="featured-section"
+                 id="featured-products"
+                 aria-labelledby="featured-heading">
+
+            <div class="section-container">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <p class="section-label">
+                            SELECTED FOR YOU
+                        </p>
+
+                        <h2 id="featured-heading">
+                            Featured Products
+                        </h2>
+
+                        <p class="section-description">
+                            Browse a selection of everyday
+                            clothing and accessories.
+                        </p>
+
+                    </div>
+
+                    <a href="products.html"
+                       class="section-link">
+                        View All Products
+                    </a>
+
+                </div>
+
+
+                <div class="product-grid">
+
+                    <!-- Product 1 -->
+                    <article class="product-card">
+
+                        <a href="product.html?id=1"
+                           class="product-image-link">
+
+                            <div class="product-image">
+
+                                <img
+                                    src="images/product-cotton-shirt.jpg"
+                                    alt="Cotton Shirt"
+                                    loading="lazy"
+                                    width="400"
+                                    height="480">
+
+                            </div>
+
+                        </a>
+
+                        <div class="product-info">
+
+                            <p class="product-category">
+                                Men's Clothing
+                            </p>
+
+                            <h3 class="product-name">
+
+                                <a href="product.html?id=1">
+                                    Cotton Shirt
+                                </a>
+
+                            </h3>
+
+                            <p class="product-price">
+                                LKR 4,500
+                            </p>
+
+                            <a href="product.html?id=1"
+                               class="product-button">
+                                View Product
+                            </a>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- Product 2 -->
+                    <article class="product-card">
+
+                        <a href="product.html?id=2"
+                           class="product-image-link">
+
+                            <div class="product-image">
+
+                                <img
+                                    src="images/product-everyday-tee.jpg"
+                                    alt="Everyday Tee"
+                                    loading="lazy"
+                                    width="400"
+                                    height="480">
+
+                            </div>
+
+                        </a>
+
+                        <div class="product-info">
+
+                            <p class="product-category">
+                                Everyday Essentials
+                            </p>
+
+                            <h3 class="product-name">
+
+                                <a href="product.html?id=2">
+                                    Everyday Tee
+                                </a>
+
+                            </h3>
+
+                            <p class="product-price">
+                                LKR 3,200
+                            </p>
+
+                            <a href="product.html?id=2"
+                               class="product-button">
+                                View Product
+                            </a>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- Product 3 -->
+                    <article class="product-card">
+
+                        <a href="product.html?id=3"
+                           class="product-image-link">
+
+                            <div class="product-image">
+
+                                <img
+                                    src="images/product-trousers.jpg"
+                                    alt="Relaxed Trousers"
+                                    loading="lazy"
+                                    width="400"
+                                    height="480">
+
+                            </div>
+
+                        </a>
+
+                        <div class="product-info">
+
+                            <p class="product-category">
+                                Men's Clothing
+                            </p>
+
+                            <h3 class="product-name">
+
+                                <a href="product.html?id=3">
+                                    Relaxed Trousers
+                                </a>
+
+                            </h3>
+
+                            <p class="product-price">
+                                LKR 5,200
+                            </p>
+
+                            <a href="product.html?id=3"
+                               class="product-button">
+                                View Product
+                            </a>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- Product 4 -->
+                    <article class="product-card">
+
+                        <a href="product.html?id=4"
+                           class="product-image-link">
+
+                            <div class="product-image">
+
+                                <img
+                                    src="images/product-canvas-bag.jpg"
+                                    alt="Canvas Bag"
+                                    loading="lazy"
+                                    width="400"
+                                    height="480">
+
+                            </div>
+
+                        </a>
+
+                        <div class="product-info">
+
+                            <p class="product-category">
+                                Accessories
+                            </p>
+
+                            <h3 class="product-name">
+
+                                <a href="product.html?id=4">
+                                    Canvas Bag
+                                </a>
+
+                            </h3>
+
+                            <p class="product-price">
+                                LKR 2,600
+                            </p>
+
+                            <a href="product.html?id=4"
+                               class="product-button">
+                                View Product
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================
+             COLLECTION PROMOTION
+        =================================== -->
+
+        <section class="collection-banner"
+                 aria-labelledby="collection-heading">
+
+            <div class="collection-container">
+
+                <div class="collection-text">
+
+                    <p class="section-label">
+                        THE STYLEHUB EDIT
+                    </p>
+
+                    <h2 id="collection-heading">
+                        Discover Your
+                        Everyday Style.
+                    </h2>
+
+                    <p>
+                        From simple essentials to everyday
+                        favourites, explore clothing that fits
+                        your lifestyle.
+                    </p>
+
+                    <a href="products.html"
+                       class="btn btn-primary">
+                        Explore Collection
+                    </a>
+
+                </div>
+
+                <div class="collection-image">
+
+                    <img
+                        src="images/stylehub-everyday-style.jpg"
+                        alt="Styled everyday clothing collection"
+                        loading="lazy"
+                        width="700"
+                        height="550">
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ==================================
+         FOOTER
+    =================================== -->
+
+    <footer class="site-footer">
+
+        <div class="footer-container">
+
+            <!-- Brand Information -->
+            <div class="footer-brand">
+
+                <a href="index.html"
+                   class="footer-logo">
+                    STYLE<span>HUB</span>
+                </a>
+
+                <p>
+                    Discover clothing, everyday essentials
+                    and accessories for your personal style.
+                </p>
+
+            </div>
+
+
+            <!-- Quick Links -->
+            <div class="footer-column">
+
+                <h3>Quick Links</h3>
+
+                <ul>
+                    <li>
+                        <a href="index.html">Home</a>
+                    </li>
+                    <li>
+                        <a href="about.html">About Us</a>
+                    </li>
+                    <li>
+                        <a href="products.html">Products</a>
+                    </li>
+                    <li>
+                        <a href="gallery.html">Gallery</a>
+                    </li>
+                </ul>
+
+            </div>
+
+
+            <!-- Customer Support -->
+            <div class="footer-column">
+
+                <h3>Customer Support</h3>
+
+                <ul>
+                    <li>
+                        <a href="contact.html">
+                            Contact Us
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="cart.html">
+                            Shopping Cart
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="login.html">
+                            My Account
+                        </a>
+                    </li>
+                </ul>
+
+            </div>
+
+
+            <!-- Store Information -->
+            <div class="footer-column">
+
+                <h3>StyleHub</h3>
+
+                <p>
+                    Your destination for modern
+                    everyday fashion.
+                </p>
+
+                <a href="contact.html"
+                   class="footer-contact-link">
+                    Get in Touch
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- Bottom Footer -->
+        <div class="footer-bottom">
+
+            <p>
+                &copy; 2026 StyleHub.
+                All rights reserved.
+            </p>
+
+            <p>
+                StyleHub Clothing Store
+            </p>
+
+        </div>
+
+    </footer>
+
+    <script src="stylehub-final-ui.js?v=32" defer></script>
+</body>
+</html>

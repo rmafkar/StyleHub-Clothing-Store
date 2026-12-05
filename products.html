@@ -1,0 +1,1090 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Shop men's clothing, women's clothing and accessories at StyleHub. Explore everyday fashion and discover your favourite styles.">
+
+    <meta name="theme-color" content="#182A35">
+
+    <title>Shop Products | StyleHub Clothing Store</title>
+
+    <!-- Shared CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Shared JavaScript -->
+    <script src="script.js?v=26-2" defer></script>
+    <script src="auth-ui.js" defer></script>
+    <link rel="stylesheet" href="shop-live.css?v=26-1">
+
+</head>
+
+<body>
+
+    <!-- ==================================
+         HEADER AND NAVIGATION
+    =================================== -->
+
+    <header class="site-header" id="site-header">
+
+        <div class="header-container">
+
+
+            <div class="site-logo">
+                <img src="images/stylehub-logo-round.png"
+                    alt="StyleHub Logo"
+                    class="site-logo-icon">
+
+                <span class="site-logo-text">
+                    STYLE<span class="logo-hub">HUB</span>
+                </span>
+            </div>
+
+
+            <!-- Mobile Navigation Button -->
+            <button
+                type="button"
+                class="mobile-menu-toggle"
+                id="mobile-menu-toggle"
+                aria-label="Open navigation menu"
+                aria-controls="main-navigation"
+                aria-expanded="false">
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </button>
+
+            <!-- Main Navigation -->
+            <nav class="main-navigation"
+                 id="main-navigation"
+                 aria-label="Main Navigation">
+
+                <ul class="navigation-list">
+
+                    <li>
+                        <a href="index.html"
+                           class="nav-link">
+                            Home
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="about.html"
+                           class="nav-link">
+                            About Us
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="products.html"
+                           class="nav-link active"
+                           aria-current="page">
+                            Products
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="cart.html"
+                           class="nav-link">
+                            Cart
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="gallery.html"
+                           class="nav-link">
+                            Gallery
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="contact.html"
+                           class="nav-link">
+                            Contact Us
+                        </a>
+                    </li>
+
+                </ul>
+
+            </nav>
+
+            <!-- Header Actions -->
+            <div class="header-actions">
+
+                <a href="cart.html"
+                   class="cart-link"
+                   aria-label="View shopping cart">
+
+                    <span class="cart-icon"
+                          aria-hidden="true">
+                        🛒
+                    </span>
+
+                    <span class="cart-count"
+                          id="cart-count"
+                          aria-label="Items in cart">
+                        0
+                    </span>
+
+                </a>
+
+                <a href="login.html"
+                   class="login-button">
+                    Login
+                </a>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <main id="main-content">
+
+        <!-- ==================================
+             PRODUCT SHOP SECTION
+        =================================== -->
+
+        <section class="shop-section"
+                 aria-labelledby="shop-heading">
+
+            <div class="section-container">
+
+                <!-- Section Heading -->
+                <div class="shop-intro">
+
+                    <p class="section-label">
+                        FIND YOUR PERFECT STYLE
+                    </p>
+
+                    <h2 id="shop-heading">
+                        Explore the Collection
+                    </h2>
+
+                    <p class="section-description">
+                        Browse our selection of clothing
+                        and accessories. Use the available
+                        filters to find products that
+                        match your preferences.
+                    </p>
+
+                </div>
+
+
+                <div class="shop-layout">
+
+                    <!-- ========================
+                         FILTER SIDEBAR
+                    ========================= -->
+
+                    <aside class="shop-sidebar"
+                           id="shop-sidebar"
+                           aria-labelledby="filter-heading">
+
+                        <div class="filter-header">
+
+                            <h3 id="filter-heading">
+                                Filter Products
+                            </h3>
+
+                            <a href="products.html"
+                               class="clear-filters">
+                                Clear All
+                            </a>
+
+                        </div>
+
+
+                        <form id="product-filter-form"
+                              class="product-filter-form"
+                              action="products.html"
+                              method="get">
+
+                            <!-- Product Search -->
+                            <div class="filter-group">
+
+                                <label for="product-search"
+                                       class="filter-label">
+                                    Search Products
+                                </label>
+
+                                <div class="search-input-wrapper">
+
+                                    <input
+                                        type="search"
+                                        id="product-search"
+                                        name="search"
+                                        class="search-input"
+                                        placeholder="Search clothing..."
+                                        autocomplete="off">
+
+                                    <button
+                                        type="submit"
+                                        class="search-button"
+                                        aria-label="Search products">
+                                        Search
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- Category Filter -->
+                            <fieldset class="filter-group">
+
+                                <legend class="filter-title">
+                                    Categories
+                                </legend>
+
+                                <div class="filter-options">
+
+                                    <label class="filter-option">
+                                        <input
+                                            type="radio"
+                                            name="category"
+                                            value="all"
+                                            checked>
+                                        <span>All Products</span>
+                                    </label>
+
+                                    <label class="filter-option">
+                                        <input
+                                            type="radio"
+                                            name="category"
+                                            value="men">
+                                        <span>Men's Clothing</span>
+                                    </label>
+
+                                    <label class="filter-option">
+                                        <input
+                                            type="radio"
+                                            name="category"
+                                            value="women">
+                                        <span>Women's Clothing</span>
+                                    </label>
+
+                                    <label class="filter-option">
+                                        <input
+                                            type="radio"
+                                            name="category"
+                                            value="accessories">
+                                        <span>Accessories</span>
+                                    </label>
+
+                                </div>
+
+                            </fieldset>
+
+
+                            <!-- Size Filter -->
+                            <fieldset class="filter-group">
+
+                                <legend class="filter-title">
+                                    Select Size
+                                </legend>
+
+                                <div class="size-options">
+
+                                    <label class="size-option">
+                                        <input
+                                            type="radio"
+                                            name="size"
+                                            value="all"
+                                            checked>
+                                        <span>All</span>
+                                    </label>
+
+                                    <label class="size-option">
+                                        <input
+                                            type="radio"
+                                            name="size"
+                                            value="S">
+                                        <span>S</span>
+                                    </label>
+
+                                    <label class="size-option">
+                                        <input
+                                            type="radio"
+                                            name="size"
+                                            value="M">
+                                        <span>M</span>
+                                    </label>
+
+                                    <label class="size-option">
+                                        <input
+                                            type="radio"
+                                            name="size"
+                                            value="L">
+                                        <span>L</span>
+                                    </label>
+
+                                    <label class="size-option">
+                                        <input
+                                            type="radio"
+                                            name="size"
+                                            value="XL">
+                                        <span>XL</span>
+                                    </label>
+
+                                </div>
+
+                            </fieldset>
+
+
+                            <!-- Price Filter -->
+                            <fieldset class="filter-group">
+
+                                <legend class="filter-title">
+                                    Price Range
+                                </legend>
+
+                                <div class="price-range-inputs">
+
+                                    <div class="price-input">
+
+                                        <label for="min-price">
+                                            Minimum (LKR)
+                                        </label>
+
+                                        <input
+                                            type="number"
+                                            id="min-price"
+                                            name="min_price"
+                                            min="0"
+                                            step="100"
+                                            placeholder="0">
+
+                                    </div>
+
+                                    <div class="price-input">
+
+                                        <label for="max-price">
+                                            Maximum (LKR)
+                                        </label>
+
+                                        <input
+                                            type="number"
+                                            id="max-price"
+                                            name="max_price"
+                                            min="0"
+                                            step="100"
+                                            placeholder="10000">
+
+                                    </div>
+
+                                </div>
+
+                            </fieldset>
+
+
+                            <!-- Apply Filter -->
+                            <div class="filter-actions">
+
+                                <button
+                                    type="submit"
+                                    class="btn btn-primary apply-filter-button">
+                                    Apply Filters
+                                </button>
+
+                                <a href="products.html"
+                                   class="btn btn-outline reset-filter-button">
+                                    Reset Filters
+                                </a>
+
+                            </div>
+
+                        </form>
+
+                    </aside>
+
+
+                    <!-- ========================
+                         PRODUCT DISPLAY AREA
+                    ========================= -->
+
+                    <div class="shop-content">
+
+                        <!-- Shop Toolbar -->
+                        <div class="shop-toolbar">
+
+                            <div class="toolbar-left">
+
+                                <button
+                                    type="button"
+                                    id="mobile-filter-toggle"
+                                    class="mobile-filter-toggle"
+                                    aria-controls="shop-sidebar"
+                                    aria-expanded="false">
+
+                                    Filters
+                                </button>
+
+                                <p class="product-results"
+                                   id="product-results"
+                                   role="status"
+                                   aria-live="polite">
+                                    Browse our collection
+                                </p>
+
+                            </div>
+
+                            <!-- Sort Dropdown -->
+                            <div class="sort-wrapper">
+
+                                <label for="product-sort">
+                                    Sort By:
+                                </label>
+
+                                <select
+                                    id="product-sort"
+                                    name="sort"
+                                    form="product-filter-form"
+                                    class="sort-select">
+
+                                    <option value="default">
+                                        Featured
+                                    </option>
+
+                                    <option value="price-low">
+                                        Price: Low to High
+                                    </option>
+
+                                    <option value="price-high">
+                                        Price: High to Low
+                                    </option>
+
+                                    <option value="name-asc">
+                                        Name: A to Z
+                                    </option>
+
+                                    <option value="name-desc">
+                                        Name: Z to A
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- =====================
+                             PRODUCT GRID
+                        ====================== -->
+
+                        <div class="product-grid shop-product-grid"
+                             id="product-grid">
+
+                            <!-- PRODUCT 1 -->
+                            <article class="product-card"
+                                     data-product-id="1"
+                                     data-name="Cotton Shirt"
+                                     data-category="men"
+                                     data-sizes="S,M,L,XL"
+                                     data-price="4500">
+
+                                <a href="product.html?id=1"
+                                   class="product-image-link">
+
+                                    <div class="product-image">
+
+                                        <img
+                                            src="images/product-cotton-shirt.jpg"
+                                            alt="Cotton Shirt"
+                                            width="400"
+                                            height="480"
+                                            loading="lazy">
+
+                                    </div>
+
+                                </a>
+
+                                <div class="product-info">
+
+                                    <p class="product-category">
+                                        Men's Clothing
+                                    </p>
+
+                                    <h3 class="product-name">
+                                        <a href="product.html?id=1">
+                                            Cotton Shirt
+                                        </a>
+                                    </h3>
+
+                                    <p class="product-price">
+                                        LKR 4,500
+                                    </p>
+
+                                    <a href="product.html?id=1"
+                                       class="product-button">
+                                        View Product
+                                    </a>
+
+                                </div>
+
+                            </article>
+
+
+                            <!-- PRODUCT 2 -->
+                            <article class="product-card"
+                                     data-product-id="2"
+                                     data-name="Everyday Tee"
+                                     data-category="men"
+                                     data-sizes="S,M,L,XL"
+                                     data-price="3200">
+
+                                <a href="product.html?id=2"
+                                   class="product-image-link">
+
+                                    <div class="product-image">
+
+                                        <img
+                                            src="images/product-everyday-tee.jpg"
+                                            alt="Everyday Tee"
+                                            width="400"
+                                            height="480"
+                                            loading="lazy">
+
+                                    </div>
+
+                                </a>
+
+                                <div class="product-info">
+
+                                    <p class="product-category">
+                                        Everyday Essentials
+                                    </p>
+
+                                    <h3 class="product-name">
+                                        <a href="product.html?id=2">
+                                            Everyday Tee
+                                        </a>
+                                    </h3>
+
+                                    <p class="product-price">
+                                        LKR 3,200
+                                    </p>
+
+                                    <a href="product.html?id=2"
+                                       class="product-button">
+                                        View Product
+                                    </a>
+
+                                </div>
+
+                            </article>
+
+
+                            <!-- PRODUCT 3 -->
+                            <article class="product-card"
+                                     data-product-id="3"
+                                     data-name="Relaxed Trousers"
+                                     data-category="men"
+                                     data-sizes="M,L,XL"
+                                     data-price="5200">
+
+                                <a href="product.html?id=3"
+                                   class="product-image-link">
+
+                                    <div class="product-image">
+
+                                        <img
+                                            src="images/product-trousers.jpg"
+                                            alt="Relaxed Trousers"
+                                            width="400"
+                                            height="480"
+                                            loading="lazy">
+
+                                    </div>
+
+                                </a>
+
+                                <div class="product-info">
+
+                                    <p class="product-category">
+                                        Men's Clothing
+                                    </p>
+
+                                    <h3 class="product-name">
+                                        <a href="product.html?id=3">
+                                            Relaxed Trousers
+                                        </a>
+                                    </h3>
+
+                                    <p class="product-price">
+                                        LKR 5,200
+                                    </p>
+
+                                    <a href="product.html?id=3"
+                                       class="product-button">
+                                        View Product
+                                    </a>
+
+                                </div>
+
+                            </article>
+
+
+                            <!-- PRODUCT 4 -->
+                            <article class="product-card"
+                                     data-product-id="4"
+                                     data-name="Canvas Bag"
+                                     data-category="accessories"
+                                     data-sizes="all"
+                                     data-price="2600">
+
+                                <a href="product.html?id=4"
+                                   class="product-image-link">
+
+                                    <div class="product-image">
+
+                                        <img
+                                            src="images/product-canvas-bag.jpg"
+                                            alt="Canvas Bag"
+                                            width="400"
+                                            height="480"
+                                            loading="lazy">
+
+                                    </div>
+
+                                </a>
+
+                                <div class="product-info">
+
+                                    <p class="product-category">
+                                        Accessories
+                                    </p>
+
+                                    <h3 class="product-name">
+                                        <a href="product.html?id=4">
+                                            Canvas Bag
+                                        </a>
+                                    </h3>
+
+                                    <p class="product-price">
+                                        LKR 2,600
+                                    </p>
+
+                                    <a href="product.html?id=4"
+                                       class="product-button">
+                                        View Product
+                                    </a>
+
+                                </div>
+
+                            </article>
+
+
+                            <!-- PRODUCT 5 -->
+                            <article class="product-card"
+                                     data-product-id="5"
+                                     data-name="Classic Midi Dress"
+                                     data-category="women"
+                                     data-sizes="S,M,L"
+                                     data-price="6800">
+
+                                <a href="product.html?id=5"
+                                   class="product-image-link">
+
+                                    <div class="product-image">
+
+                                        <img
+                                            src="images/product-midi-dress.jpg"
+                                            alt="Classic Midi Dress"
+                                            width="400"
+                                            height="480"
+                                            loading="lazy">
+
+                                    </div>
+
+                                </a>
+
+                                <div class="product-info">
+
+                                    <p class="product-category">
+                                        Women's Clothing
+                                    </p>
+
+                                    <h3 class="product-name">
+                                        <a href="product.html?id=5">
+                                            Classic Midi Dress
+                                        </a>
+                                    </h3>
+
+                                    <p class="product-price">
+                                        LKR 6,800
+                                    </p>
+
+                                    <a href="product.html?id=5"
+                                       class="product-button">
+                                        View Product
+                                    </a>
+
+                                </div>
+
+                            </article>
+
+
+                            <!-- PRODUCT 6 -->
+                            <article class="product-card"
+                                     data-product-id="6"
+                                     data-name="Women's Casual Blouse"
+                                     data-category="women"
+                                     data-sizes="S,M,L,XL"
+                                     data-price="3900">
+
+                                <a href="product.html?id=6"
+                                   class="product-image-link">
+
+                                    <div class="product-image">
+
+                                        <img
+                                            src="images/product-blouse.jpg"
+                                            alt="Women's Casual Blouse"
+                                            width="400"
+                                            height="480"
+                                            loading="lazy">
+
+                                    </div>
+
+                                </a>
+
+                                <div class="product-info">
+
+                                    <p class="product-category">
+                                        Women's Clothing
+                                    </p>
+
+                                    <h3 class="product-name">
+                                        <a href="product.html?id=6">
+                                            Women's Casual Blouse
+                                        </a>
+                                    </h3>
+
+                                    <p class="product-price">
+                                        LKR 3,900
+                                    </p>
+
+                                    <a href="product.html?id=6"
+                                       class="product-button">
+                                        View Product
+                                    </a>
+
+                                </div>
+
+                            </article>
+
+
+                            <!-- PRODUCT 7 -->
+                            <article class="product-card"
+                                     data-product-id="7"
+                                     data-name="Denim Jacket"
+                                     data-category="women"
+                                     data-sizes="S,M,L"
+                                     data-price="7900">
+
+                                <a href="product.html?id=7"
+                                   class="product-image-link">
+
+                                    <div class="product-image">
+
+                                        <img
+                                            src="images/product-denim-jacket.jpg"
+                                            alt="Denim Jacket"
+                                            width="400"
+                                            height="480"
+                                            loading="lazy">
+
+                                    </div>
+
+                                </a>
+
+                                <div class="product-info">
+
+                                    <p class="product-category">
+                                        Women's Clothing
+                                    </p>
+
+                                    <h3 class="product-name">
+                                        <a href="product.html?id=7">
+                                            Denim Jacket
+                                        </a>
+                                    </h3>
+
+                                    <p class="product-price">
+                                        LKR 7,900
+                                    </p>
+
+                                    <a href="product.html?id=7"
+                                       class="product-button">
+                                        View Product
+                                    </a>
+
+                                </div>
+
+                            </article>
+
+
+                            <!-- PRODUCT 8 -->
+                            <article class="product-card"
+                                     data-product-id="8"
+                                     data-name="Classic Cap"
+                                     data-category="accessories"
+                                     data-sizes="all"
+                                     data-price="1800">
+
+                                <a href="product.html?id=8"
+                                   class="product-image-link">
+
+                                    <div class="product-image">
+
+                                        <img
+                                            src="images/product-classic-cap.jpg"
+                                            alt="Classic Cap"
+                                            width="400"
+                                            height="480"
+                                            loading="lazy">
+
+                                    </div>
+
+                                </a>
+
+                                <div class="product-info">
+
+                                    <p class="product-category">
+                                        Accessories
+                                    </p>
+
+                                    <h3 class="product-name">
+                                        <a href="product.html?id=8">
+                                            Classic Cap
+                                        </a>
+                                    </h3>
+
+                                    <p class="product-price">
+                                        LKR 1,800
+                                    </p>
+
+                                    <a href="product.html?id=8"
+                                       class="product-button">
+                                        View Product
+                                    </a>
+
+                                </div>
+
+                            </article>
+
+                        </div>
+
+
+                        <!-- No Products Message -->
+                        <div class="no-products"
+                             id="no-products"
+                             role="status"
+                             hidden>
+
+                            <h3>No Products Found</h3>
+
+                            <p>
+                                We couldn't find products
+                                matching your search.
+                                Try changing your filters.
+                            </p>
+
+                            <a href="products.html"
+                               class="btn btn-outline">
+                                View All Products
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================
+             SHOPPING CTA
+        =================================== -->
+
+        <section class="collection-banner shop-cta"
+                 aria-labelledby="shop-cta-heading">
+
+            <div class="collection-container">
+
+                <div class="collection-text">
+
+                    <p class="section-label">
+                        STYLEHUB EVERYDAY FASHION
+                    </p>
+
+                    <h2 id="shop-cta-heading">
+                        Find Your Everyday Look.
+                    </h2>
+
+                    <p>
+                        Explore clothing and accessories
+                        that fit your personal style.
+                        Have a question about an item?
+                        Our contact page is here to help.
+                    </p>
+
+                    <a href="contact.html"
+                       class="btn btn-primary">
+                        Contact StyleHub
+                    </a>
+
+                </div>
+
+                <div class="collection-image">
+
+                    <img
+                        src="images/stylehub-products-everyday.jpg"
+                        alt="Modern everyday fashion collection"
+                        width="700"
+                        height="550"
+                        loading="lazy">
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ==================================
+         FOOTER
+    =================================== -->
+
+    <footer class="site-footer">
+
+        <div class="footer-container">
+
+            <!-- Brand Information -->
+            <div class="footer-brand">
+
+                <a href="index.html"
+                   class="footer-logo">
+                    STYLE<span>HUB</span>
+                </a>
+
+                <p>
+                    Discover clothing, everyday essentials
+                    and accessories for your personal style.
+                </p>
+
+            </div>
+
+
+            <!-- Quick Links -->
+            <div class="footer-column">
+
+                <h3>Quick Links</h3>
+
+                <ul>
+
+                    <li>
+                        <a href="index.html">Home</a>
+                    </li>
+
+                    <li>
+                        <a href="about.html">About Us</a>
+                    </li>
+
+                    <li>
+                        <a href="products.html">Products</a>
+                    </li>
+
+                    <li>
+                        <a href="gallery.html">Gallery</a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- Customer Support -->
+            <div class="footer-column">
+
+                <h3>Customer Support</h3>
+
+                <ul>
+
+                    <li>
+                        <a href="contact.html">
+                            Contact Us
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="cart.html">
+                            Shopping Cart
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="login.html">
+                            My Account
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- Store Information -->
+            <div class="footer-column">
+
+                <h3>StyleHub</h3>
+
+                <p>
+                    Your destination for modern
+                    everyday fashion.
+                </p>
+
+                <a href="contact.html"
+                   class="footer-contact-link">
+                    Get in Touch
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- Bottom Footer -->
+        <div class="footer-bottom">
+
+            <p>
+                &copy; 2026 StyleHub.
+                All rights reserved.
+            </p>
+
+            <p>
+                StyleHub Clothing Store
+            </p>
+
+        </div>
+
+    </footer>
+
+
+</body>
+</html>

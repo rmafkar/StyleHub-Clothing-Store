@@ -1,0 +1,26 @@
+/* Step 25 — Product Manager. Loads AFTER existing admin/orders.css. */
+.sh-product-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:28px}
+.sh-products-table{min-width:840px}
+.sh-products-table td{max-width:260px}
+.sh-editform{display:grid;gap:20px}
+.sh-formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:19px 22px}
+.sh-field{display:flex;flex-direction:column;gap:7px;min-width:0}
+.sh-field-wide{grid-column:1/-1}
+.sh-field label{font-size:12px;font-weight:700;color:var(--ink)}
+.sh-field input,.sh-field select,.sh-field textarea{width:100%;border:1px solid var(--border);background:#fff;color:var(--ink);border-radius:9px;padding:12px 13px;font:inherit}
+.sh-field textarea{resize:vertical;line-height:1.6;min-height:110px}
+.sh-field small,.sh-formactions span{font-size:12px;line-height:1.6;color:var(--muted)}
+.sh-field input:focus-visible,.sh-field select:focus-visible,.sh-field textarea:focus-visible{outline:3px solid #91BD96;outline-offset:2px}
+.sh-formactions{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding-top:2px}
+.sh-inventory-note{margin-bottom:22px;color:var(--muted);font-size:13px;line-height:1.7;max-width:880px}
+.sh-variants-table{min-width:920px}
+.sh-variants-table td input,.sh-variants-table td select{width:100%;min-width:90px;max-width:230px;padding:9px 10px}
+.sh-variants-table td input[name=stock_quantity]{min-width:85px;max-width:125px}
+.sh-variants-table td input[name=sku]{min-width:150px}
+.sh-variants-table td form{margin:0}
+.sh-variantnew{display:grid;grid-template-columns:repeat(5,minmax(120px,1fr));align-items:end;gap:14px;margin-top:20px;background:var(--cream);padding:18px;border-radius:12px}
+.sh-variantnew button{margin:0 0 1px;white-space:nowrap}
+.sh-product-warning{color:var(--ink);font-size:13px;line-height:1.7}
+.sh-product-warning code{background:#ECF7EE;padding:2px 5px;border-radius:4px}
+@media(max-width:1100px){.sh-variantnew{grid-template-columns:repeat(3,minmax(150px,1fr))}}
+@media(max-width:760px){.sh-product-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.sh-formgrid,.sh-variantnew{grid-template-columns:1fr}.sh-formactions{align-items:flex-start;flex-direction:column}.sh-field-wide{grid-column:auto}.sh-variants-table{min-width:960px}.sh-topnav{flex-wrap:wrap;justify-content:flex-start}}

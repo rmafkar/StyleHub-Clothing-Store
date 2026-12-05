@@ -1,0 +1,1016 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Explore StyleHub clothing details, available sizes, colours and prices. Find your style and add products to your shopping cart.">
+
+    <meta name="theme-color" content="#182A35">
+
+    <title>Product Details | StyleHub Clothing Store</title>
+
+    <!-- Shared CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Shared JavaScript -->
+    <script src="script.js?v=26-1" defer></script>
+    <script src="auth-ui.js" defer></script>
+    <link rel="stylesheet" href="shop-live.css?v=26-1">
+
+    <link rel="stylesheet" href="stylehub-final-ui.css?v=32">
+</head>
+
+<!-- Floating Cart for Product Details Page -->
+<script>
+(function () {
+    function initProductFloatingCart() {
+        if (document.querySelector(".sh-floating-cart")) {
+            return;
+        }
+
+        const cart = document.createElement("a");
+        cart.href = "cart.html";
+        cart.className = "sh-floating-cart";
+        cart.title = "Shopping Cart";
+
+        cart.innerHTML = `
+            <span class="sh-cart-emoji" aria-hidden="true">🛒</span>
+            <span class="sh-floating-cart-count">0</span>
+        `;
+
+        document.body.appendChild(cart);
+
+        const countBadge = cart.querySelector(".sh-floating-cart-count");
+
+        function updateCartCount() {
+            let count = 0;
+
+            try {
+                const items = JSON.parse(
+                    localStorage.getItem("stylehub_cart_v1") || "[]"
+                );
+
+                if (Array.isArray(items)) {
+                    count = items.reduce(
+                        (total, item) =>
+                            total + (Number(item.quantity) || 0),
+                        0
+                    );
+                }
+            } catch (error) {
+                count = 0;
+            }
+
+            countBadge.textContent = count;
+            cart.setAttribute(
+                "aria-label",
+                `Shopping cart with ${count} items`
+            );
+        }
+
+        updateCartCount();
+
+        window.addEventListener("storage", updateCartCount);
+        window.addEventListener("pageshow", updateCartCount);
+
+        // Update after adding an item on the current page
+        const addForm = document.querySelector("#add-to-cart-form");
+
+        if (addForm) {
+            addForm.addEventListener("submit", () => {
+                setTimeout(updateCartCount, 500);
+            });
+        }
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener(
+            "DOMContentLoaded",
+            initProductFloatingCart
+        );
+    } else {
+        initProductFloatingCart();
+    }
+})();
+</script>
+
+<body>
+
+    <!-- ==================================
+         HEADER AND NAVIGATION
+    =================================== -->
+
+    <header class="site-header" id="site-header">
+
+        <div class="header-container">
+
+            <a href="index.html"
+               class="brand-logo"
+               aria-label="StyleHub Home">
+                STYLE<span>HUB</span>
+            </a>
+
+            <!-- Mobile Navigation Button -->
+            <button
+                type="button"
+                class="mobile-menu-toggle"
+                id="mobile-menu-toggle"
+                aria-label="Open navigation menu"
+                aria-controls="main-navigation"
+                aria-expanded="false">
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </button>
+
+            <!-- Main Navigation -->
+            <nav class="main-navigation"
+                 id="main-navigation"
+                 aria-label="Main Navigation">
+
+                <ul class="navigation-list">
+
+                    <li>
+                        <a href="index.html"
+                           class="nav-link">
+                            Home
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="about.html"
+                           class="nav-link">
+                            About Us
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="products.html"
+                           class="nav-link active">
+                            Products
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="cart.html"
+                           class="nav-link">
+                            Cart
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="gallery.html"
+                           class="nav-link">
+                            Gallery
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="contact.html"
+                           class="nav-link">
+                            Contact Us
+                        </a>
+                    </li>
+
+                </ul>
+
+            </nav>
+
+            <div class="header-actions">
+
+                <!-- Cart -->
+                <a href="cart.html"
+                   class="cart-link"
+                   aria-label="View shopping cart">
+
+                    <span class="cart-icon"
+                          aria-hidden="true">
+                        🛒
+                    </span>
+
+                    <span class="cart-count"
+                          id="cart-count"
+                          aria-label="Items in cart">
+                        0
+                    </span>
+
+                </a>
+
+                <!-- Customer Login Only -->
+                <a href="login.html"
+                   class="login-button">
+                    Login
+                </a>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <main id="main-content">
+
+        
+        <!-- ==================================
+             PRODUCT DETAILS SECTION
+        =================================== -->
+
+        <section class="product-details-section"
+                 aria-labelledby="product-title">
+
+            <div class="section-container">
+
+                <div class="product-details-layout">
+
+                    <!-- ========================
+                         PRODUCT IMAGE GALLERY
+                    ========================= -->
+
+                    <div class="product-gallery">
+
+                        <!-- Main Image -->
+                        <div class="product-main-image">
+
+                            <img
+                                src="images/product-cotton-shirt.jpg"
+                                alt="Cotton Shirt front view"
+                                id="main-product-image"
+                                width="700"
+                                height="850">
+
+                        </div>
+
+
+                        <!-- Thumbnail Gallery -->
+                        <div class="product-thumbnail-gallery"
+                             aria-label="Product image gallery">
+
+                            <button
+                                type="button"
+                                class="product-thumbnail active"
+                                data-image="images/product-cotton-shirt.jpg"
+                                data-alt="Cotton Shirt front view"
+                                aria-label="View front image"
+                                aria-pressed="true">
+
+                                <img
+                                    src="images/product-cotton-shirt.jpg"
+                                    alt=""
+                                    width="120"
+                                    height="140">
+
+                            </button>
+
+
+                            <button
+                                type="button"
+                                class="product-thumbnail"
+                                data-image="images/product-cotton-shirt-back.jpg"
+                                data-alt="Cotton Shirt back view"
+                                aria-label="View back image"
+                                aria-pressed="false">
+
+                                <img
+                                    src="images/product-cotton-shirt-back.jpg"
+                                    alt=""
+                                    width="120"
+                                    height="140">
+
+                            </button>
+
+
+                            <button
+                                type="button"
+                                class="product-thumbnail"
+                                data-image="images/product-cotton-shirt-detail.jpg"
+                                data-alt="Cotton Shirt fabric detail"
+                                aria-label="View fabric detail"
+                                aria-pressed="false">
+
+                                <img
+                                    src="images/product-cotton-shirt-detail.jpg"
+                                    alt=""
+                                    width="120"
+                                    height="140">
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ========================
+                         PRODUCT INFORMATION
+                    ========================= -->
+
+                    <div class="product-details-content"
+                         id="product-details-content">
+
+                        <p class="section-label">
+                            STYLEHUB COLLECTION
+                        </p>
+
+                        <!-- Product Category -->
+                        <p class="product-detail-category"
+                           id="product-detail-category">
+                            Men's Clothing
+                        </p>
+
+                        <!-- Product Title -->
+                        <h1 class="product-detail-title"
+                            id="product-title">
+                            Cotton Shirt
+                        </h1>
+
+                        <!-- Product Price -->
+                        <div class="product-detail-price-wrapper">
+
+                            <p class="product-detail-price"
+                               id="product-detail-price">
+                                LKR 4,500
+                            </p>
+
+                        </div>
+
+
+                        <!-- Product Description -->
+                        <div class="product-short-description">
+
+                            <p id="product-description">
+                                A comfortable everyday shirt
+                                with a clean, simple design.
+                                An easy choice for casual
+                                outfits and daily wear.
+                            </p>
+
+                        </div>
+
+
+                        <!-- Product Form -->
+                        <form
+                            id="add-to-cart-form"
+                            class="add-to-cart-form"
+                            action="cart.html"
+                            method="get">
+
+                            <!-- Product Identifier -->
+                            <input
+                                type="hidden"
+                                id="selected-product-id"
+                                name="product_id"
+                                value="1">
+
+
+                            <!-- Size Selection -->
+                            <div class="product-option-group">
+
+                                <label for="product-size"
+                                       class="product-option-label">
+                                    Select Size
+                                </label>
+
+                                <select
+                                    name="size"
+                                    id="product-size"
+                                    class="product-option-select"
+                                    required>
+
+                                    <option value=""
+                                            disabled selected>
+                                        Choose your size
+                                    </option>
+
+                                    <option value="S">
+                                        Small (S)
+                                    </option>
+
+                                    <option value="M">
+                                        Medium (M)
+                                    </option>
+
+                                    <option value="L">
+                                        Large (L)
+                                    </option>
+
+                                    <option value="XL">
+                                        Extra Large (XL)
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <!-- Colour Selection -->
+                            <div class="product-option-group">
+
+                                <label for="product-colour"
+                                       class="product-option-label">
+                                    Select Colour
+                                </label>
+
+                                <select
+                                    name="colour"
+                                    id="product-colour"
+                                    class="product-option-select"
+                                    required>
+
+                                    <option value=""
+                                            disabled selected>
+                                        Choose your colour
+                                    </option>
+
+                                    <option value="Black">
+                                        Black
+                                    </option>
+
+                                    <option value="White">
+                                        White
+                                    </option>
+
+                                    <option value="Beige">
+                                        Beige
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <!-- Quantity -->
+                            <div class="product-option-group">
+
+                                <label for="product-quantity"
+                                       class="product-option-label">
+                                    Quantity
+                                </label>
+
+                                <div class="quantity-selector">
+
+                                    <button
+                                        type="button"
+                                        class="quantity-decrease"
+                                        id="quantity-decrease"
+                                        aria-label="Decrease quantity">
+                                        −
+                                    </button>
+
+                                    <input
+                                        type="number"
+                                        name="quantity"
+                                        id="product-quantity"
+                                        class="quantity-input"
+                                        value="1"
+                                        min="1"
+                                        max="10"
+                                        step="1"
+                                        required>
+
+                                    <button
+                                        type="button"
+                                        class="quantity-increase"
+                                        id="quantity-increase"
+                                        aria-label="Increase quantity">
+                                        +
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- Add to Cart -->
+                            <div class="product-action-buttons">
+
+                                <button
+                                    type="submit"
+                                    id="add-to-cart-button"
+                                    class="btn btn-primary add-to-cart-button">
+
+                                    Add to Cart
+
+                                </button>
+
+                                <a href="products.html"
+                                   class="btn btn-outline">
+                                    Continue Shopping
+                                </a>
+
+                            </div>
+
+
+                            <!-- Status Feedback -->
+                            <p class="product-action-message"
+                               id="product-action-message"
+                               role="status"
+                               aria-live="polite"></p>
+
+                        </form>
+
+
+                        <!-- Additional Information -->
+                        <div class="product-highlights">
+
+                            <div class="product-highlight">
+
+                                <span class="highlight-icon"
+                                      aria-hidden="true">
+                                    ✓
+                                </span>
+
+                                <p>
+                                    Everyday clothing collection
+                                </p>
+
+                            </div>
+
+                            <div class="product-highlight">
+
+                                <span class="highlight-icon"
+                                      aria-hidden="true">
+                                    ✓
+                                </span>
+
+                                <p>
+                                    Multiple size options
+                                </p>
+
+                            </div>
+
+                            <div class="product-highlight">
+
+                                <span class="highlight-icon"
+                                      aria-hidden="true">
+                                    ✓
+                                </span>
+
+                                <p>
+                                    Customer support available
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================
+             ADDITIONAL PRODUCT INFORMATION
+        =================================== -->
+
+        <section class="product-information-section"
+                 aria-labelledby="information-heading">
+
+            <div class="section-container">
+
+                <div class="section-heading">
+
+                    <p class="section-label">
+                        MORE ABOUT THE PRODUCT
+                    </p>
+
+                    <h2 id="information-heading">
+                        Product Information
+                    </h2>
+
+                </div>
+
+
+                <div class="product-information-list">
+
+                    <!-- Description -->
+                    <details class="product-info-item" open>
+
+                        <summary>
+                            Product Description
+                        </summary>
+
+                        <div class="product-info-content">
+
+                            <p id="product-full-description">
+                                The Cotton Shirt is part of
+                                the StyleHub everyday clothing
+                                collection. Its simple design
+                                can be styled for different
+                                casual occasions.
+                            </p>
+
+                        </div>
+
+                    </details>
+
+
+                    <!-- Size Information -->
+                    <details class="product-info-item">
+
+                        <summary>
+                            Size Information
+                        </summary>
+
+                        <div class="product-info-content">
+
+                            <p>
+                                Available sizes depend on
+                                the selected clothing item.
+                                Please select your preferred
+                                size before adding the item
+                                to your cart.
+                            </p>
+
+                        </div>
+
+                    </details>
+
+
+                    <!-- Delivery Information -->
+                    <details class="product-info-item">
+
+                        <summary>
+                            Delivery Information
+                        </summary>
+
+                        <div class="product-info-content">
+
+                            <p>
+                                Delivery details and
+                                any applicable charges
+                                should be confirmed
+                                during the checkout process.
+                            </p>
+
+                            <a href="contact.html">
+                                Contact us for assistance
+                            </a>
+
+                        </div>
+
+                    </details>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================
+             RELATED PRODUCTS
+        =================================== -->
+
+        <section class="related-products-section"
+                 aria-labelledby="related-products-heading">
+
+            <div class="section-container">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <p class="section-label">
+                            COMPLETE YOUR LOOK
+                        </p>
+
+                        <h2 id="related-products-heading">
+                            You May Also Like
+                        </h2>
+
+                    </div>
+
+                    <a href="products.html"
+                       class="section-link">
+                        View All Products
+                    </a>
+
+                </div>
+
+
+                <div class="product-grid related-product-grid"
+                     id="related-product-grid">
+
+                    <!-- Related Product 1 -->
+                    <article class="product-card">
+
+                        <a href="product.html?id=2"
+                           class="product-image-link">
+
+                            <div class="product-image">
+
+                                <img
+                                    src="images/product-everyday-tee.jpg"
+                                    alt="Everyday Tee"
+                                    width="400"
+                                    height="480"
+                                    loading="lazy">
+
+                            </div>
+
+                        </a>
+
+                        <div class="product-info">
+
+                            <p class="product-category">
+                                Everyday Essentials
+                            </p>
+
+                            <h3 class="product-name">
+
+                                <a href="product.html?id=2">
+                                    Everyday Tee
+                                </a>
+
+                            </h3>
+
+                            <p class="product-price">
+                                LKR 3,200
+                            </p>
+
+                            <a href="product.html?id=2"
+                               class="product-button">
+                                View Product
+                            </a>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- Related Product 2 -->
+                    <article class="product-card">
+
+                        <a href="product.html?id=3"
+                           class="product-image-link">
+
+                            <div class="product-image">
+
+                                <img
+                                    src="images/product-trousers.jpg"
+                                    alt="Relaxed Trousers"
+                                    width="400"
+                                    height="480"
+                                    loading="lazy">
+
+                            </div>
+
+                        </a>
+
+                        <div class="product-info">
+
+                            <p class="product-category">
+                                Men's Clothing
+                            </p>
+
+                            <h3 class="product-name">
+
+                                <a href="product.html?id=3">
+                                    Relaxed Trousers
+                                </a>
+
+                            </h3>
+
+                            <p class="product-price">
+                                LKR 5,200
+                            </p>
+
+                            <a href="product.html?id=3"
+                               class="product-button">
+                                View Product
+                            </a>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- Related Product 3 -->
+                    <article class="product-card">
+
+                        <a href="product.html?id=4"
+                           class="product-image-link">
+
+                            <div class="product-image">
+
+                                <img
+                                    src="images/product-canvas-bag.jpg"
+                                    alt="Canvas Bag"
+                                    width="400"
+                                    height="480"
+                                    loading="lazy">
+
+                            </div>
+
+                        </a>
+
+                        <div class="product-info">
+
+                            <p class="product-category">
+                                Accessories
+                            </p>
+
+                            <h3 class="product-name">
+
+                                <a href="product.html?id=4">
+                                    Canvas Bag
+                                </a>
+
+                            </h3>
+
+                            <p class="product-price">
+                                LKR 2,600
+                            </p>
+
+                            <a href="product.html?id=4"
+                               class="product-button">
+                                View Product
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================
+             CUSTOMER SUPPORT CTA
+        =================================== -->
+
+        <section class="about-contact-section"
+                 aria-labelledby="product-contact-heading">
+
+            <div class="section-container">
+
+                <div class="about-contact-container">
+
+                    <p class="section-label">
+                        NEED ASSISTANCE?
+                    </p>
+
+                    <h2 id="product-contact-heading">
+                        Have a Question About This Product?
+                    </h2>
+
+                    <p>
+                        Contact StyleHub for more
+                        information about clothing
+                        sizes, colours or availability.
+                    </p>
+
+                    <a href="contact.html"
+                       class="btn btn-primary">
+                        Contact Us
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ==================================
+         FOOTER
+    =================================== -->
+
+    <footer class="site-footer">
+
+        <div class="footer-container">
+
+            <div class="footer-brand">
+
+                <a href="index.html"
+                   class="footer-logo">
+                    STYLE<span>HUB</span>
+                </a>
+
+                <p>
+                    Discover clothing, everyday essentials
+                    and accessories for your personal style.
+                </p>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h3>Quick Links</h3>
+
+                <ul>
+
+                    <li>
+                        <a href="index.html">
+                            Home
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="about.html">
+                            About Us
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="products.html">
+                            Products
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="gallery.html">
+                            Gallery
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h3>Customer Support</h3>
+
+                <ul>
+
+                    <li>
+                        <a href="contact.html">
+                            Contact Us
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="cart.html">
+                            Shopping Cart
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="login.html">
+                            My Account
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h3>StyleHub</h3>
+
+                <p>
+                    Your destination for modern
+                    everyday fashion.
+                </p>
+
+                <a href="contact.html"
+                   class="footer-contact-link">
+                    Get in Touch
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p>
+                &copy; 2026 StyleHub.
+                All rights reserved.
+            </p>
+
+            <p>
+                StyleHub Clothing Store
+            </p>
+
+        </div>
+
+    </footer>
+
+    <script src="stylehub-final-ui.js?v=32" defer></script>
+</body>
+</html>

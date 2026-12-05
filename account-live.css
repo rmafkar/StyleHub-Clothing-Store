@@ -1,0 +1,543 @@
+.sh-account { width: min(1220px, calc(100% - 40px)); margin: 70px auto 90px; color: #193a57; }
+.sh-account__heading { margin: 0 0 30px; }
+.sh-account__eyebrow { margin: 0 0 12px; color: #2c77af; font-weight: 700; letter-spacing: .18em; font-size: .72rem; }
+.sh-account__heading h1 { font-family: Georgia, serif; font-size: clamp(2.2rem, 4vw, 3.6rem); line-height: 1.13; margin: 0 0 10px; }
+.sh-account__heading > p:last-child { color: #647d91; }
+.sh-account__layout { display: grid; grid-template-columns: minmax(280px, .9fr) minmax(0, 1.45fr); gap: 24px; align-items: start; }
+.sh-account__card { border: 1px solid #dceaf4; border-radius: 20px; padding: clamp(22px, 3vw, 36px); background: #fff; box-shadow: 0 10px 40px rgba(25,58,87,.035); }
+.sh-account__card h2 { margin: 0 0 24px; font-family: Georgia, serif; font-size: 1.8rem; font-weight: 500; }
+.sh-account__details { margin: 0; }
+.sh-account__details div { padding: 14px 0; border-top: 1px solid #e4eef7; }
+.sh-account__details dt { color: #667e92; font-size: .81rem; margin-bottom: 7px; }
+.sh-account__details dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.sh-account__logout { margin-top: 26px; }
+.sh-account__button { display: inline-block; background: #193a57; border: 1px solid #193a57; color: #fff; border-radius: 10px; padding: 12px 22px; text-decoration: none; font: inherit; font-weight: 600; cursor: pointer; }
+.sh-account__button:hover { opacity: .9; }
+.sh-account__button--outline { background: transparent; color: #193a57; }
+.sh-account__empty { border-top: 1px solid #e4eef7; padding: 20px 0 4px; }
+.sh-account__empty p { color: #667e92; margin: 0 0 14px; }
+.sh-account__empty .sh-account__button { margin-top: 8px; }
+.sh-account__table-wrap { width: 100%; overflow-x: auto; }
+.sh-account__table { width: 100%; border-collapse: collapse; min-width: 490px; text-align: left; }
+.sh-account__table th, .sh-account__table td { border-bottom: 1px solid #e3eef8; padding: 14px 9px; font-size: .87rem; }
+.sh-account__table th { color: #657e93; font-size: .75rem; text-transform: uppercase; letter-spacing: .04em; }
+@media (max-width: 850px) { .sh-account__layout { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .sh-account { width: calc(100% - 28px); margin: 35px auto 55px; } .sh-account__card { border-radius: 14px; } }
+
+
+/* ==========================================
+   STYLEHUB - PREMIUM HEADER LOGOUT BUTTON
+   ========================================== */
+
+.header-logout-form {
+    display: inline-flex;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+}
+
+.header-logout-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    padding: 13px 24px;
+
+    background: #193a57;
+    color: #ffffff;
+
+    border: 1px solid #193a57;
+    border-radius: 10px;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    line-height: 1.2;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        transform 0.25s ease;
+}
+
+.header-logout-button:hover {
+    background: #2c77af;
+    border-color: #2c77af;
+    color: #ffffff;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 6px 18px rgba(44,119,175,0.18);
+}
+
+.header-logout-button:active {
+    transform: translateY(0);
+}
+
+.header-logout-button:focus-visible {
+    outline: 3px solid #91c2e6;
+    outline-offset: 3px;
+}
+
+.header-logout-button span {
+    font-size: 18px;
+    line-height: 1;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+    .header-logout-button {
+        padding: 11px 16px;
+        font-size: 13px;
+        border-radius: 8px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .header-logout-button {
+        transition: none;
+    }
+
+    .header-logout-button:hover {
+        transform: none;
+    }
+}
+
+
+/* ================================================
+   STYLEHUB - PREMIUM ACCOUNT DASHBOARD FIX
+   ================================================ */
+
+/* Dashboard grid */
+.dashboard-layout {
+    display: grid;
+    grid-template-columns: 255px minmax(0, 1fr);
+    align-items: start;
+    gap: 28px;
+}
+
+.dashboard-main-content,
+.dashboard-sidebar,
+.dashboard-content-section {
+    min-width: 0;
+}
+
+/* Customer sidebar */
+.dashboard-sidebar {
+    border: 1px solid #d9e8f4;
+    border-radius: 16px;
+    background: #ffffff;
+    padding: 22px;
+}
+
+.customer-sidebar-info {
+    min-width: 0;
+}
+
+.customer-sidebar-info h3,
+#customer-sidebar-name {
+    overflow-wrap: anywhere;
+    line-height: 1.4;
+}
+
+#customer-sidebar-email {
+    font-size: 12px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+    word-break: normal;
+    color: #678198;
+}
+
+/* Account overview cards */
+.dashboard-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.dashboard-stat-card {
+    min-width: 0;
+    min-height: 182px;
+    padding: 24px 20px;
+
+    background: #f5faff;
+    border: 1px solid #e4eef7;
+    border-radius: 14px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+
+    overflow: hidden;
+
+    transition:
+        border-color 0.25s ease,
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.dashboard-stat-card:hover {
+    transform: translateY(-3px);
+    border-color: #b9d5eb;
+    box-shadow: 0 8px 22px rgba(25,58,87,0.06);
+}
+
+.dashboard-stat-card .stat-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: #70889a;
+}
+
+.dashboard-stat-card .stat-value {
+    display: block;
+    min-width: 0;
+    max-width: 100%;
+
+    font-size: clamp(21px, 2vw, 30px);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.5px;
+    color: #193a57;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.dashboard-stat-card .stat-link {
+    font-size: 12px;
+    font-weight: 600;
+    color: #2c77af;
+    text-decoration: none;
+}
+
+.dashboard-stat-card .stat-link:hover {
+    text-decoration: underline;
+}
+
+/* Long order numbers */
+#customer-recent-order {
+    font-size: 20px;
+    letter-spacing: -0.2px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.order-history-table td {
+    overflow-wrap: anywhere;
+}
+
+/* Header logout */
+.header-logout-form {
+    display: inline-flex;
+    align-items: center;
+    margin: 0;
+}
+
+.header-logout-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 12px 20px;
+    border-radius: 9px;
+    border: 1px solid #193a57;
+
+    background: #193a57;
+    color: #ffffff;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+.header-logout-button:hover {
+    background: #2c77af;
+    border-color: #2c77af;
+    transform: translateY(-2px);
+}
+
+.header-logout-button:focus-visible {
+    outline: 3px solid #91c2e6;
+    outline-offset: 3px;
+}
+
+/* Responsive */
+@media (max-width: 1050px) {
+    .dashboard-layout {
+        grid-template-columns: 220px minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    .dashboard-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-stat-card {
+        min-height: 150px;
+    }
+
+    .header-logout-button {
+        padding: 10px 15px;
+        font-size: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dashboard-stat-card,
+    .header-logout-button {
+        transition: none;
+    }
+
+    .dashboard-stat-card:hover,
+    .header-logout-button:hover {
+        transform: none;
+    }
+}
+
+
+/* ==========================================
+   STYLEHUB ACCOUNT - FINAL TEXT FIX
+   ========================================== */
+
+/* Customer sidebar */
+.dashboard-sidebar-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.customer-avatar {
+    flex-shrink: 0;
+}
+
+.customer-sidebar-info {
+    flex: 1;
+    min-width: 0;
+}
+
+#customer-sidebar-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#customer-sidebar-email {
+    display: block;
+    width: 100%;
+    min-width: 0;
+
+    font-size: 11px;
+    line-height: 1.5;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow-wrap: normal;
+}
+
+/* Recent order number */
+#customer-recent-order {
+    display: block;
+    width: 100%;
+    min-width: 0;
+
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.3;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ================================================
+   STYLEHUB - ACCOUNT SIDEBAR & LOGOUT FINAL FIX
+   ================================================ */
+
+/* 01. Customer Sidebar Layout */
+
+.dashboard-sidebar-header {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    column-gap: 12px;
+    row-gap: 8px;
+    align-items: center;
+}
+
+.dashboard-sidebar-header .customer-avatar {
+    grid-column: 1;
+    grid-row: 1;
+
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+}
+
+.dashboard-sidebar-header .customer-sidebar-info {
+    display: contents;
+}
+
+#customer-sidebar-name {
+    grid-column: 2;
+    grid-row: 1;
+
+    min-width: 0;
+    margin: 0;
+
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Email - Full Width Below Name */
+
+#customer-sidebar-email {
+    grid-column: 1 / -1;
+    grid-row: 2;
+
+    display: block;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+
+    font-size: 11px;
+    line-height: 1.6;
+    color: #678198;
+
+    white-space: nowrap !important;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    overflow-wrap: normal !important;
+    word-break: normal !important;
+}
+
+
+/* 02. Header Logout Button */
+
+.header-logout-form,
+header form[action$="logout.php"] {
+    display: inline-flex;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+}
+
+.header-logout-button,
+header form[action$="logout.php"] button {
+    appearance: none;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    padding: 13px 22px;
+
+    background: #234235 !important;
+    color: #ffffff !important;
+
+    border: 1px solid #234235 !important;
+    border-radius: 10px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.2;
+
+    cursor: pointer;
+
+    transition:
+        background-color .25s ease,
+        border-color .25s ease,
+        transform .25s ease,
+        box-shadow .25s ease;
+}
+
+.header-logout-button:hover,
+header form[action$="logout.php"] button:hover {
+    background: #34664b !important;
+    border-color: #34664b !important;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 6px 20px rgba(44,119,175,.18);
+}
+
+.header-logout-button:focus-visible,
+header form[action$="logout.php"] button:focus-visible {
+    outline: 3px solid #91c2e6;
+    outline-offset: 3px;
+}
+
+/* 03. Small Screens */
+
+@media (max-width: 768px) {
+    .header-logout-button,
+    header form[action$="logout.php"] button {
+        padding: 11px 15px;
+        font-size: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .header-logout-button,
+    header form[action$="logout.php"] button {
+        transition: none;
+    }
+}
+
+
+
+/* ACCOUNT DASHBOARD - GREEN BOX COLOURS */
+
+/* Overview boxes */
+.dashboard-stat-card {
+    background: #F1F8F2;
+    border-color: #D8EADB;
+}
+
+.dashboard-stat-card:hover {
+    border-color: #9CC9A5;
+}
+
+/* Recent order boxes */
+.dashboard-recent-orders .order-history-table tbody tr {
+    background: #F1F8F2;
+    border-color: #D8EADB;
+}
+
+.dashboard-recent-orders .order-history-table tbody td {
+    background: transparent;
+}

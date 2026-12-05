@@ -1,0 +1,696 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Sign in to your StyleHub account to access your shopping information and manage your account.">
+
+    <meta name="theme-color" content="#182A35">
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <title>Login | StyleHub Clothing Store</title>
+
+    <!-- Shared Website CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Shared Website JavaScript -->
+    <script src="script.js" defer></script>
+
+    <link rel="stylesheet" href="stylehub-final-ui.css?v=32">
+</head>
+    
+<script src="login-handler.js" defer></script>
+
+<body>
+
+    <!-- ==================================
+         HEADER AND NAVIGATION
+    =================================== -->
+
+    <header class="site-header" id="site-header">
+
+        <div class="header-container">
+
+            <!-- Brand Logo -->
+
+                <div class="site-logo">
+                    <img src="images/stylehub-logo-round.png"
+                        alt="StyleHub Logo"
+                        class="site-logo-icon">
+
+                    <span class="site-logo-text">
+                        STYLE<span class="logo-hub">HUB</span>
+                    </span>
+                </div>
+
+
+            <!-- Mobile Menu Button -->
+            <button
+                type="button"
+                class="mobile-menu-toggle"
+                id="mobile-menu-toggle"
+                aria-label="Open navigation menu"
+                aria-controls="main-navigation"
+                aria-expanded="false">
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </button>
+
+            <!-- Main Navigation -->
+            <nav class="main-navigation"
+                 id="main-navigation"
+                 aria-label="Main Navigation">
+
+                <ul class="navigation-list">
+
+                    <li>
+                        <a href="index.html" class="nav-link">
+                            Home
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="about.html" class="nav-link">
+                            About Us
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="products.html" class="nav-link">
+                            Products
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="cart.html" class="nav-link">
+                            Cart
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="gallery.html" class="nav-link">
+                            Gallery
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="contact.html" class="nav-link">
+                            Contact Us
+                        </a>
+                    </li>
+
+                </ul>
+
+            </nav>
+
+            <!-- Customer Actions -->
+            <div class="header-actions">
+
+                <a href="cart.html"
+                   class="cart-link"
+                   aria-label="View shopping cart">
+
+                    <span class="cart-icon" aria-hidden="true">
+                        🛒
+                    </span>
+
+                    <span class="cart-count"
+                          id="cart-count"
+                          aria-label="Items in cart">
+                        0
+                    </span>
+
+                </a>
+
+                    <!-- Admin Login Button -->
+                    <a href="admin/login.php"
+                    class="login-button admin-login-button"
+                    aria-label="Administrator Login">
+                        Admin
+                    </a>
+
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <main id="main-content">
+          <!-- ==================================
+             LOGIN CONTENT SECTION
+        =================================== -->
+
+        <section class="auth-section login-section"
+                 aria-labelledby="login-form-heading">
+
+            <div class="section-container">
+
+                <div class="auth-layout">
+
+                    <!-- ========================
+                         LEFT: BRAND CONTENT
+                    ========================= -->
+
+                    <div class="auth-visual-panel">
+
+                        <div class="auth-visual-image">
+
+                            <img
+                                
+                                src="images/stylehub-login-fashion.jpg"
+                                alt="StyleHub everyday fashion collection"
+                                width="700"
+                                height="900">
+
+                        </div>
+
+                        <div class="auth-visual-content">
+
+                            <p class="section-label">
+                                THE STYLEHUB EXPERIENCE
+                            </p>
+
+                            <h2>
+                                Your Style.
+                                Your Account.
+                            </h2>
+
+                            <p>
+                                Discover clothing,
+                                explore your favourite
+                                collections and manage
+                                your shopping information
+                                in one place.
+                            </p>
+
+                            <a href="products.html"
+                               class="auth-explore-link">
+                                Explore Collection
+                            </a>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ========================
+                         RIGHT: LOGIN FORM
+                    ========================= -->
+
+                    <div class="auth-form-panel">
+
+                        <div class="auth-form-container">
+
+                            <!-- Form Heading -->
+                            <div class="auth-form-header">
+
+                                <p class="section-label">
+                                    ACCOUNT ACCESS
+                                </p>
+
+                                <h2 id="login-form-heading">
+                                    Welcome Back
+                                </h2>
+
+                                <p>
+                                    Enter your account details
+                                    to sign in to StyleHub.
+                                </p>
+
+                            </div>
+
+
+                            <!-- Login Status Message -->
+                            <div
+                                id="login-message"
+                                class="auth-message"
+                                role="status"
+                                aria-live="polite">
+                            </div>
+
+
+                            <!-- ====================
+                                 LOGIN FORM
+                            ===================== -->
+
+                            <!--
+                                When PHP/MySQL is integrated,
+                                this form will submit to the
+                                server-side authentication
+                                endpoint.
+
+                                Backend must:
+                                1. Validate the submitted data
+                                2. Verify password hash
+                                3. Protect against CSRF
+                                4. Regenerate session ID
+                                5. Check account role
+                                6. Redirect securely
+                            -->
+
+                            <form
+                                id="login-form"
+                                class="auth-form"
+                                action="auth/login.php"
+                                method="post">
+
+                                <!-- Email Address -->
+                                <div class="form-group">
+
+                                    <label for="login-email">
+                                        Email Address
+                                        <span aria-hidden="true">*</span>
+                                    </label>
+
+                                    <input
+                                        type="email"
+                                        id="login-email"
+                                        name="email"
+                                        class="auth-input"
+                                        placeholder="Enter your email address"
+                                        autocomplete="username"
+                                        maxlength="254"
+                                        required>
+
+                                </div>
+
+
+                                <!-- Password -->
+                                <div class="form-group">
+
+                                    <div class="password-label-row">
+
+                                        <label for="login-password">
+                                            Password
+                                            <span aria-hidden="true">*</span>
+                                        </label>
+
+                                    </div>
+
+                                    <div class="password-input-wrapper">
+
+                                        <input
+                                            type="password"
+                                            id="login-password"
+                                            name="password"
+                                            class="auth-input"
+                                            placeholder="Enter your password"
+                                            autocomplete="current-password"
+                                            required>
+
+                                        <button
+                                            type="button"
+                                            class="password-toggle"
+                                            id="login-password-toggle"
+                                            aria-label="Show password"
+                                            aria-controls="login-password"
+                                            aria-pressed="false">
+
+                                            Show
+
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- Remember and Forgot -->
+                                <div class="auth-options-row">
+
+                                    <label class="remember-me-option">
+
+                                        <input
+                                            type="checkbox"
+                                            id="remember-me"
+                                            name="remember_me"
+                                            value="1">
+
+                                        <span>
+                                            Remember Me
+                                        </span>
+
+                                    </label>
+
+
+                                                    <a href="password-reset.html">
+                                                        Forgot Password?
+                                                    </a>
+
+
+                                </div>
+
+
+                                <!-- Login Button -->
+                                <!--
+                                    Keep disabled until the
+                                    authentication endpoint
+                                    is implemented and tested.
+                                -->
+
+                                <button
+                                    type="submit"
+                                    id="login-submit-button"
+                                    class="btn btn-primary auth-submit-button"
+                                    disabled>
+
+                                    Sign In
+
+                                </button>
+
+                            </form>
+
+
+                            <!-- ====================
+                                 REGISTER OPTION
+                            ===================== -->
+
+                            <div class="auth-register-option">
+
+                                <p>
+                                    Don't have a StyleHub account?
+                                </p>
+
+                                <a href="register.html"
+                                   class="register-link">
+                                    Create an Account
+                                </a>
+
+                            </div>
+
+
+                            <!-- Divider -->
+                            <div class="auth-divider">
+                                <span></span>
+                            </div>
+
+
+                            <!-- Continue Shopping -->
+                            <div class="auth-continue-shopping">
+
+                                <p>
+                                    Just browsing?
+                                </p>
+
+                                <a href="products.html">
+                                    Continue Shopping Without Login
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================
+             ACCOUNT BENEFITS
+        =================================== -->
+
+        <section class="account-benefits-section"
+                 aria-labelledby="benefits-heading">
+
+            <div class="section-container">
+
+                <div class="section-heading center-heading">
+
+                    <p class="section-label">
+                        YOUR SHOPPING EXPERIENCE
+                    </p>
+
+                    <h2 id="benefits-heading">
+                        Why Create an Account?
+                    </h2>
+
+                    <p class="section-description">
+                        A StyleHub account is designed
+                        to make managing your shopping
+                        information easier.
+                    </p>
+
+                </div>
+
+
+                <div class="account-benefits-grid">
+
+                    <!-- Benefit 1 -->
+                    <article class="benefit-card">
+
+                        <div class="benefit-number">
+                            01
+                        </div>
+
+                        <h3>
+                            Account Management
+                        </h3>
+
+                        <p>
+                            Manage your personal account
+                            information securely.
+                        </p>
+
+                    </article>
+
+
+                    <!-- Benefit 2 -->
+                    <article class="benefit-card">
+
+                        <div class="benefit-number">
+                            02
+                        </div>
+
+                        <h3>
+                            Order Information
+                        </h3>
+
+                        <p>
+                            Access your account-related
+                            order information once the
+                            order history feature is available.
+                        </p>
+
+                    </article>
+
+
+                    <!-- Benefit 3 -->
+                    <article class="benefit-card">
+
+                        <div class="benefit-number">
+                            03
+                        </div>
+
+                        <h3>
+                            Convenient Shopping
+                        </h3>
+
+                        <p>
+                            Use your account to support
+                            a more convenient shopping
+                            experience.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================
+             CUSTOMER SUPPORT CTA
+        =================================== -->
+
+        <section class="about-contact-section"
+                 aria-labelledby="login-support-heading">
+
+            <div class="section-container">
+
+                <div class="about-contact-container">
+
+                    <p class="section-label">
+                        NEED ASSISTANCE?
+                    </p>
+
+                    <h2 id="login-support-heading">
+                        Need Help With Your Account?
+                    </h2>
+
+                    <p>
+                        Have a question about accessing
+                        your account or using our store?
+                        Get in touch with StyleHub.
+                    </p>
+
+                    <a href="contact.html"
+                       class="btn btn-outline">
+                        Contact Us
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ==================================
+         FOOTER
+    =================================== -->
+
+    <footer class="site-footer">
+
+        <div class="footer-container">
+
+            <!-- Brand Information -->
+            <div class="footer-brand">
+
+                <a href="index.html"
+                   class="footer-logo">
+                    STYLE<span>HUB</span>
+                </a>
+
+                <p>
+                    Discover clothing, everyday essentials
+                    and accessories for your personal style.
+                </p>
+
+            </div>
+
+
+            <!-- Quick Links -->
+            <div class="footer-column">
+
+                <h3>
+                    Quick Links
+                </h3>
+
+                <ul>
+
+                    <li>
+                        <a href="index.html">
+                            Home
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="about.html">
+                            About Us
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="products.html">
+                            Products
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="gallery.html">
+                            Gallery
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- Customer Support -->
+            <div class="footer-column">
+
+                <h3>
+                    Customer Support
+                </h3>
+
+                <ul>
+
+                    <li>
+                        <a href="contact.html">
+                            Contact Us
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="cart.html">
+                            Shopping Cart
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="login.html">
+                            My Account
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- Store Information -->
+            <div class="footer-column">
+
+                <h3>
+                    StyleHub
+                </h3>
+
+                <p>
+                    Your destination for modern
+                    everyday fashion.
+                </p>
+
+                <a href="contact.html"
+                   class="footer-contact-link">
+                    Get in Touch
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+
+            <p>
+                &copy; 2026 StyleHub.
+                All rights reserved.
+            </p>
+
+            <p>
+                StyleHub Clothing Store
+            </p>
+
+        </div>
+
+    </footer>
+
+<script src="script.js" defer></script>
+<script src="login-handler.js" defer></script>
+<script src="auth-ui.js" defer></script>
+
+    <script src="stylehub-final-ui.js?v=32" defer></script>
+</body>
+</html>

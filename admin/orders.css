@@ -1,0 +1,155 @@
+/* StyleHub Step 24 — private admin UI. Does not touch storefront style.css. */
+:root {
+  color-scheme: light;
+  --ink: #234235;
+  --muted: #66786C;
+  --brand: #3C744E;
+  --bg: #FFFFFF;
+  --border: #D8E7DC;
+  --white: #fff;
+  --cream: #F5FAF6;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  line-height: 1.5;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); margin: 0; font-size: 14px; }
+a { color: inherit; }
+button,input,select { font: inherit; }
+button { cursor: pointer; }
+input,select { min-height: 42px; padding: 9px 12px; border: 1px solid var(--border); border-radius: 9px; background: #fff; color: var(--ink); }
+input:focus-visible,select:focus-visible,a:focus-visible,button:focus-visible { outline: 3px solid #A5CCAC; outline-offset: 2px; }
+.sh-topbar { background: #fff; border-bottom: 1px solid var(--border); padding: 17px max(22px, calc((100vw - 1260px)/2)); display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.sh-brand { display: flex; align-items: center; font-weight: 750; font-size: 22px; letter-spacing: .12em; text-decoration: none; white-space: nowrap; }
+.sh-brand span { color: var(--brand); }
+.sh-brand small { font-size: 9px; letter-spacing: .15em; border: 1px solid var(--border); padding: 4px 7px; margin-left: 14px; border-radius: 5px; }
+.sh-topnav { display: flex; gap: 22px; align-items: center; font-size: 13px; font-weight: 600; }
+.sh-topnav a { text-decoration: none; }
+.sh-topnav a:hover,.sh-textlink:hover { color: var(--brand); }
+.sh-topnav a[aria-current=page] { color: var(--brand); }
+.sh-topnav form { margin: 0; }
+.sh-shell { width: min(1260px, calc(100% - 44px)); margin: 46px auto 80px; }
+.sh-pageheading { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 32px; }
+h1,h2,h3 { margin: 0; color: var(--ink); }
+h1,h2 { font-family: Georgia, "Times New Roman", serif; letter-spacing: -.03em; font-weight: 600; }
+h1 { font-size: clamp(32px, 4vw, 48px); }
+h2 { font-size: 30px; }
+h3 { font-size: 17px; }
+p { margin: 0; }
+.sh-eyebrow { color: var(--brand); letter-spacing: .20em; font-size: 10px; font-weight: 800; margin-bottom: 10px; }
+.sh-subtitle { color: var(--muted); margin-top: 7px; }
+.sh-adminid { color: var(--muted); text-align: right; font-size: 13px; }
+.sh-adminid strong { color: var(--ink); display: block; }
+.sh-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; font-weight: 650; border-radius: 9px; padding: 10px 18px; border: 1px solid transparent; line-height: 1.3; min-height: 39px; }
+.sh-btn-primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+.sh-btn-primary:hover { background: var(--brand); border-color: var(--brand); color: #fff; }
+.sh-btn-outline { border-color: var(--border); color: var(--ink); background: #fff; }
+.sh-btn-outline:hover { border-color: var(--brand); color: var(--brand); }
+.sh-btn-sm { font-size: 12px; padding: 7px 12px; min-height: 33px; }
+.sh-btn-full { width: 100%; margin-top: 10px; }
+.sh-alert { border: 1px solid var(--border); padding: 13px 16px; border-radius: 9px; margin-bottom: 20px; background: #fff; }
+.sh-alert-success { background: #EAF7ED; border-color: #C6E4CE; color: #235f42; }
+.sh-alert-error { background: #fff3f1; border-color: #f0d3cd; color: #98483a; }
+.sh-metrics { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 14px; margin-bottom: 28px; }
+.sh-metric { display: flex; flex-direction: column; gap: 10px; padding: 21px; background: #fff; border: 1px solid var(--border); border-radius: 15px; text-decoration: none; }
+.sh-metric:hover { border-color: #B2D5BA; transform: translateY(-2px); }
+.sh-metric span { font-size: 12px; color: var(--muted); }
+.sh-metric strong { font-size: 29px; font-weight: 650; line-height: 1; }
+.sh-panel { background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 28px; margin-bottom: 25px; min-width: 0; }
+.sh-panel-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; margin-bottom: 23px; }
+.sh-result-count { color: var(--muted); font-size: 12px; white-space: nowrap; }
+.sh-filters { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding: 15px; background: var(--cream); border-radius: 10px; margin-bottom: 20px; }
+.sh-filters label { font-weight: 650; font-size: 12px; }
+.sh-filters input[type=search] { flex: 1; min-width: 200px; }
+.sh-textlink { color: var(--brand); font-size: 13px; text-decoration: none; font-weight: 650; }
+.sh-table-scroll { overflow-x: auto; }
+.sh-table { border-collapse: collapse; text-align: left; width: 100%; min-width: 820px; }
+.sh-table th { font-size: 11px; letter-spacing: .06em; color: var(--muted); text-transform: uppercase; font-weight: 750; background: var(--cream); }
+.sh-table td, .sh-table th { padding: 15px 13px; border-bottom: 1px solid #E6F0E9; vertical-align: middle; }
+.sh-table td { font-size: 13px; }
+.sh-table tbody tr:hover { background: #F9FCF9; }
+.sh-table td strong { display: block; font-size: 13px; }
+.sh-table td small { display: block; font-size: 11px; color: var(--muted); overflow-wrap: anywhere; margin-top: 3px; }
+.sh-nowrap { white-space: nowrap; }
+.sh-empty { text-align: center; color: var(--muted); padding: 40px!important; }
+.sh-status { font-size: 11px; display: inline-flex; border-radius: 30px; padding: 6px 10px; font-weight: 700; text-transform: capitalize; white-space: nowrap; }
+.sh-status-pending { background: #fff4df; color: #875e1e; }
+.sh-status-confirmed { background: #e6f1ff; color: #24578a; }
+.sh-status-processing { background: #f1eaff; color: #7050a3; }
+.sh-status-shipped { background: #dff2f8; color: #23697b; }
+.sh-status-delivered { background: #e6f4eb; color: #276844; }
+.sh-status-cancelled { background: #fae9e6; color: #9d463b; }
+.sh-pagination { display: flex; align-items: center; justify-content: space-between; margin-top: 16px; color: var(--muted); font-size: 12px; }
+.sh-pagination div { display: flex; gap: 8px; }
+.sh-full-number { overflow-wrap: anywhere; font-size: 12px; background: var(--cream); padding: 12px 14px; border-radius: 8px; margin-bottom: 25px; }
+.sh-full-number code { font-size: 12px; }
+.sh-detailgrid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; margin-bottom: 28px; }
+.sh-detailgrid > div { padding: 14px 16px; border: 1px solid var(--border); background: var(--cream); border-radius: 10px; overflow-wrap: anywhere; }
+.sh-detailgrid span { display: block; color: var(--muted); font-size: 11px; margin-bottom: 5px; }
+.sh-detailgrid strong { font-weight: 600; font-size: 13px; }
+.sh-notes { padding: 16px; border-left: 3px solid var(--brand); background: var(--cream); margin-bottom: 24px; }
+.sh-notes p { margin-top: 8px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.sh-panel h3 { margin: 24px 0 12px; }
+.sh-updatebox { display: flex; justify-content: space-between; gap: 24px; align-items: flex-end; background: var(--cream); border-radius: 12px; padding: 22px; margin-top: 26px; }
+.sh-updatebox h3 { margin: 0 0 4px; }
+.sh-updatebox .sh-subtitle { max-width: 670px; font-size: 12px; }
+.sh-updateform { display: flex; align-items: end; flex-wrap: wrap; gap: 9px; }
+.sh-updateform label { font-weight: 650; font-size: 12px; }
+.sh-footer { padding: 22px; text-align: center; border-top: 1px solid var(--border); color: var(--muted); font-size: 11px; }
+.sh-admin-login-page { display: grid; min-height: 100vh; place-items: center; padding: 24px; }
+.sh-login-card { width: min(430px,100%); padding: 40px; border: 1px solid var(--border); border-radius: 17px; background: #fff; box-shadow: 0 22px 70px rgba(35,66,53,.06); }
+.sh-login-card h1 { font-size: 38px; }
+.sh-login-card .sh-subtitle { margin-bottom: 28px; }
+.sh-login-card form { display: grid; gap: 11px; }
+.sh-login-card label { font-weight: 650; font-size: 12px; }
+.sh-login-card input { width: 100%; margin-bottom: 8px; }
+.sh-login-note { margin-top: 20px; text-align: center; color: var(--muted); font-size: 12px; }
+.sh-login-note a { text-decoration: none; }
+@media (max-width:1100px) { .sh-metrics { grid-template-columns: repeat(3,minmax(0,1fr)); } .sh-detailgrid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width:680px) { .sh-shell { width: calc(100% - 24px); margin: 22px auto 50px; } .sh-topbar { flex-wrap: wrap; padding: 14px; } .sh-topnav { width:100%; gap: 16px; justify-content: space-between; } .sh-brand { font-size: 18px; } .sh-pageheading { display: block; } .sh-adminid { text-align: left; margin-top: 12px; } .sh-metrics { grid-template-columns: repeat(2,minmax(0,1fr)); } .sh-panel { padding: 17px; } .sh-panel-head { align-items: start; flex-direction: column; } .sh-detailgrid { grid-template-columns: 1fr; } .sh-updatebox { display: block; } .sh-updateform { margin-top: 16px; } .sh-login-card { padding: 25px; } }
+@media (prefers-reduced-motion: reduce) { .sh-metric { transform: none!important; } }
+
+/* STYLEHUB ADMIN - LOGOUT BUTTON */
+
+.sh-topnav form button {
+    background: #234235;
+    color: #ffffff;
+    border: 1px solid #234235;
+}
+
+.sh-topnav form button:hover {
+    background: #3c744e;
+    color: #ffffff;
+    border-color: #3c744e;
+}
+
+.sh-topnav form button:focus-visible {
+    outline: 3px solid #a5ccac;
+    outline-offset: 3px;
+}
+
+
+/* STYLEHUB ADMIN LOGO */
+
+.sh-admin-brand-content {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sh-admin-logo-img {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+    border-radius: 50%;
+}
+
+.sh-admin-brand-name {
+    color: #234235;
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.sh-admin-hub {
+    color: #72A276;
+}

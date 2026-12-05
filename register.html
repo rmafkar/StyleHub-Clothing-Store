@@ -1,0 +1,790 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Create your StyleHub customer account and enjoy a convenient online shopping experience.">
+
+    <meta name="theme-color" content="#182A35">
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <title>Create Account | StyleHub Clothing Store</title>
+
+    <!-- Shared Website CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Shared Website JavaScript -->
+    <script src="script.js" defer></script>
+    <script src="register-handler.js" defer></script>
+    <script src="auth-ui.js" defer></script>
+
+
+    <link rel="stylesheet" href="stylehub-final-ui.css?v=32">
+</head>
+
+<body>
+
+    <!-- ==================================
+         HEADER AND NAVIGATION
+    =================================== -->
+
+    <header class="site-header" id="site-header">
+
+        <div class="header-container">
+
+            <!-- Brand Logo -->
+            <div class="site-logo">
+                <img src="images/stylehub-logo-round.png"
+                    alt="StyleHub Logo"
+                    class="site-logo-icon">
+
+                <span class="site-logo-text">
+                    STYLE<span class="logo-hub">HUB</span>
+                </span>
+            </div>
+
+            <!-- Mobile Navigation Button -->
+            <button
+                type="button"
+                class="mobile-menu-toggle"
+                id="mobile-menu-toggle"
+                aria-label="Open navigation menu"
+                aria-controls="main-navigation"
+                aria-expanded="false">
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </button>
+
+            <!-- Main Navigation -->
+            <nav class="main-navigation"
+                 id="main-navigation"
+                 aria-label="Main Navigation">
+
+                <ul class="navigation-list">
+
+                    <li>
+                        <a href="index.html"
+                           class="nav-link">
+                            Home
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="about.html"
+                           class="nav-link">
+                            About Us
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="products.html"
+                           class="nav-link">
+                            Products
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="cart.html"
+                           class="nav-link">
+                            Cart
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="gallery.html"
+                           class="nav-link">
+                            Gallery
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="contact.html"
+                           class="nav-link">
+                            Contact Us
+                        </a>
+                    </li>
+
+                </ul>
+
+            </nav>
+
+            <!-- Header Actions -->
+            <div class="header-actions">
+
+                <a href="cart.html"
+                   class="cart-link"
+                   aria-label="View shopping cart">
+
+                    <span class="cart-icon"
+                          aria-hidden="true">
+                        🛒
+                    </span>
+
+                    <span class="cart-count"
+                          id="cart-count"
+                          aria-label="Items in cart">
+                        0
+                    </span>
+
+                </a>
+
+                <!-- Login Only -->
+                <a href="login.html"
+                   class="login-button">
+                    Login
+                </a>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <main id="main-content">
+
+        <!-- ==================================
+             REGISTRATION SECTION
+        =================================== -->
+
+        <section class="auth-section register-section"
+                 aria-labelledby="register-form-heading">
+
+            <div class="section-container">
+
+                <div class="auth-layout register-layout">
+
+                    <!-- ========================
+                         LEFT: BRAND CONTENT
+                    ========================= -->
+
+                    <div class="auth-visual-panel">
+
+                        <div class="auth-visual-image">
+
+                            <img
+                                src="images/stylehub-login-fashion.jpg"
+                                alt="StyleHub fashion collection with modern everyday clothing"
+                                width="700"
+                                height="950"
+                                loading="lazy">
+
+                        </div>
+
+                        <div class="auth-visual-content">
+
+                            <p class="section-label">
+                                DISCOVER YOUR STYLE
+                            </p>
+
+                            <h2>
+                                A New Way to
+                                Experience Fashion.
+                            </h2>
+
+                            <p>
+                                Explore everyday essentials,
+                                discover new clothing styles
+                                and enjoy a convenient
+                                shopping experience.
+                            </p>
+
+                            <a href="products.html"
+                               class="auth-explore-link">
+                                Browse Our Collection
+                            </a>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ========================
+                         RIGHT: REGISTER FORM
+                    ========================= -->
+
+                    <div class="auth-form-panel">
+
+                        <div class="auth-form-container">
+
+                            <!-- Form Header -->
+                            <div class="auth-form-header">
+
+                                <p class="section-label">
+                                    NEW CUSTOMER ACCOUNT
+                                </p>
+
+                                <h2 id="register-form-heading">
+                                    Join StyleHub
+                                </h2>
+
+                                <p>
+                                    Fill in your details below
+                                    to create your customer
+                                    account.
+                                </p>
+
+                            </div>
+
+
+                            <!-- Registration Status -->
+                            <div
+                                id="register-message"
+                                class="auth-message"
+                                role="status"
+                                aria-live="polite">
+                            </div>
+
+
+                            <!-- ========================
+                                 REGISTRATION FORM
+                            ========================= -->
+
+                            <!--
+                                Backend endpoint:
+                                auth/register.php
+
+                                Server must:
+                                - Validate all form fields
+                                - Verify matching passwords
+                                - Check duplicate emails
+                                - Hash passwords securely
+                                - Use prepared SQL queries
+                                - Protect against CSRF
+                                - Assign customer role only
+                            -->
+
+                            <form
+                                id="register-form"
+                                class="auth-form"
+                                action="auth/register.php"
+                                method="post">
+
+                                <!-- Name Fields -->
+                                <div class="form-row">
+
+                                    <!-- First Name -->
+                                    <div class="form-group">
+
+                                        <label for="register-first-name">
+                                            First Name
+                                            <span aria-hidden="true">*</span>
+                                        </label>
+
+                                        <input
+                                            type="text"
+                                            id="register-first-name"
+                                            name="first_name"
+                                            class="auth-input"
+                                            placeholder="Enter first name"
+                                            autocomplete="given-name"
+                                            maxlength="80"
+                                            required>
+
+                                    </div>
+
+
+                                    <!-- Last Name -->
+                                    <div class="form-group">
+
+                                        <label for="register-last-name">
+                                            Last Name
+                                            <span aria-hidden="true">*</span>
+                                        </label>
+
+                                        <input
+                                            type="text"
+                                            id="register-last-name"
+                                            name="last_name"
+                                            class="auth-input"
+                                            placeholder="Enter last name"
+                                            autocomplete="family-name"
+                                            maxlength="80"
+                                            required>
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- Email Address -->
+                                <div class="form-group">
+
+                                    <label for="register-email">
+                                        Email Address
+                                        <span aria-hidden="true">*</span>
+                                    </label>
+
+                                    <input
+                                        type="email"
+                                        id="register-email"
+                                        name="email"
+                                        class="auth-input"
+                                        placeholder="you@example.com"
+                                        autocomplete="email"
+                                        maxlength="254"
+                                        required>
+
+                                    <p class="form-help-text">
+                                        Use an email address
+                                        you can access.
+                                    </p>
+
+                                </div>
+
+
+                                <!-- Password -->
+                                <div class="form-group">
+
+                                    <label for="register-password">
+                                        Create Password
+                                        <span aria-hidden="true">*</span>
+                                    </label>
+
+                                    <div class="password-input-wrapper">
+
+                                        <input
+                                            type="password"
+                                            id="register-password"
+                                            name="password"
+                                            class="auth-input"
+                                            placeholder="Create a strong password"
+                                            autocomplete="new-password"
+                                            minlength="12"
+                                            maxlength="128"
+                                            aria-describedby="password-help"
+                                            required>
+
+                                        <button
+                                            type="button"
+                                            class="password-toggle"
+                                            id="register-password-toggle"
+                                            aria-label="Show password"
+                                            aria-controls="register-password"
+                                            aria-pressed="false">
+
+                                            Show
+
+                                        </button>
+
+                                    </div>
+
+                                    <p class="form-help-text"
+                                       id="password-help">
+                                        Use at least 12 characters.
+                                        A longer, unique password
+                                        is recommended.
+                                    </p>
+
+                                </div>
+
+
+                                <!-- Confirm Password -->
+                                <div class="form-group">
+
+                                    <label for="register-confirm-password">
+                                        Confirm Password
+                                        <span aria-hidden="true">*</span>
+                                    </label>
+
+                                    <div class="password-input-wrapper">
+
+                                        <input
+                                            type="password"
+                                            id="register-confirm-password"
+                                            name="confirm_password"
+                                            class="auth-input"
+                                            placeholder="Re-enter your password"
+                                            autocomplete="new-password"
+                                            minlength="12"
+                                            maxlength="128"
+                                            required>
+
+                                        <button
+                                            type="button"
+                                            class="password-toggle"
+                                            id="confirm-password-toggle"
+                                            aria-label="Show confirm password"
+                                            aria-controls="register-confirm-password"
+                                            aria-pressed="false">
+
+                                            Show
+
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- Terms Agreement -->
+                                <div class="auth-terms-group">
+
+                                    <label class="checkbox-label"
+                                           for="register-terms">
+
+                                        <input
+                                            type="checkbox"
+                                            id="register-terms"
+                                            name="terms_accepted"
+                                            value="1"
+                                            required>
+
+                                        <span>
+                                            I agree to the
+                                            <a href="terms.html">
+                                                Terms and Conditions
+                                            </a>
+                                            and
+                                            <a href="privacy.html">
+                                                Privacy Policy
+                                            </a>
+                                            of StyleHub.
+                                        </span>
+
+                                    </label>
+
+                                </div>
+
+
+                                <!-- Submit Button -->
+                                <!--
+                                    Keep disabled until PHP
+                                    registration is implemented
+                                    and tested.
+                                -->
+
+                                <button
+                                    type="submit"
+                                    id="register-submit-button"
+                                    class="btn btn-primary auth-submit-button"
+                                    disabled>
+
+                                    Create Account
+
+                                </button>
+
+                            </form>
+
+
+                            <!-- ========================
+                                 LOGIN OPTION
+                            ========================= -->
+
+                            <div class="auth-register-option">
+
+                                <p>
+                                    Already have a StyleHub account?
+                                </p>
+
+                                <a href="login.html"
+                                   class="register-link">
+                                    Sign In
+                                </a>
+
+                            </div>
+
+
+                            <!-- Divider -->
+                            <div class="auth-divider">
+                                <span></span>
+                            </div>
+
+
+                            <!-- Guest Shopping -->
+                            <div class="auth-continue-shopping">
+
+                                <p>
+                                    Not ready to create an account?
+                                </p>
+
+                                <a href="products.html">
+                                    Continue Shopping as Guest
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================
+             ACCOUNT BENEFITS
+        =================================== -->
+
+        <section class="account-benefits-section"
+                 aria-labelledby="register-benefits-heading">
+
+            <div class="section-container">
+
+                <div class="section-heading center-heading">
+
+                    <p class="section-label">
+                        STYLEHUB CUSTOMER EXPERIENCE
+                    </p>
+
+                    <h2 id="register-benefits-heading">
+                        Your Account Benefits
+                    </h2>
+
+                    <p class="section-description">
+                        Create a customer account to
+                        manage your shopping information
+                        in one place.
+                    </p>
+
+                </div>
+
+
+                <div class="account-benefits-grid">
+
+                    <!-- Benefit 1 -->
+                    <article class="benefit-card">
+
+                        <div class="benefit-number">
+                            01
+                        </div>
+
+                        <h3>
+                            Personal Account
+                        </h3>
+
+                        <p>
+                            Securely access and manage
+                            your personal account details.
+                        </p>
+
+                    </article>
+
+
+                    <!-- Benefit 2 -->
+                    <article class="benefit-card">
+
+                        <div class="benefit-number">
+                            02
+                        </div>
+
+                        <h3>
+                            Order Management
+                        </h3>
+
+                        <p>
+                            View your order-related
+                            information when account
+                            order history is enabled.
+                        </p>
+
+                    </article>
+
+
+                    <!-- Benefit 3 -->
+                    <article class="benefit-card">
+
+                        <div class="benefit-number">
+                            03
+                        </div>
+
+                        <h3>
+                            Easy Shopping
+                        </h3>
+
+                        <p>
+                            Enjoy a convenient experience
+                            while exploring our clothing
+                            and accessories.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================
+             CUSTOMER SUPPORT CTA
+        =================================== -->
+
+        <section class="about-contact-section"
+                 aria-labelledby="register-support-heading">
+
+            <div class="section-container">
+
+                <div class="about-contact-container">
+
+                    <p class="section-label">
+                        CUSTOMER SUPPORT
+                    </p>
+
+                    <h2 id="register-support-heading">
+                        Need Help Creating an Account?
+                    </h2>
+
+                    <p>
+                        Have a question about registration
+                        or accessing your account?
+                        Contact the StyleHub team.
+                    </p>
+
+                    <a href="contact.html"
+                       class="btn btn-outline">
+                        Contact Us
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ==================================
+         FOOTER
+    =================================== -->
+
+    <footer class="site-footer">
+
+        <div class="footer-container">
+
+            <!-- Brand -->
+            <div class="footer-brand">
+
+                <a href="index.html"
+                   class="footer-logo">
+                    STYLE<span>HUB</span>
+                </a>
+
+                <p>
+                    Discover clothing, everyday essentials
+                    and accessories for your personal style.
+                </p>
+
+            </div>
+
+
+            <!-- Quick Links -->
+            <div class="footer-column">
+
+                <h3>Quick Links</h3>
+
+                <ul>
+
+                    <li>
+                        <a href="index.html">
+                            Home
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="about.html">
+                            About Us
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="products.html">
+                            Products
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="gallery.html">
+                            Gallery
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- Customer Support -->
+            <div class="footer-column">
+
+                <h3>Customer Support</h3>
+
+                <ul>
+
+                    <li>
+                        <a href="contact.html">
+                            Contact Us
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="cart.html">
+                            Shopping Cart
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="login.html">
+                            My Account
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- Store Information -->
+            <div class="footer-column">
+
+                <h3>StyleHub</h3>
+
+                <p>
+                    Your destination for modern
+                    everyday fashion.
+                </p>
+
+                <a href="contact.html"
+                   class="footer-contact-link">
+                    Get in Touch
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+
+            <p>
+                &copy; 2026 StyleHub.
+                All rights reserved.
+            </p>
+
+            <p>
+                StyleHub Clothing Store
+            </p>
+
+        </div>
+
+    </footer>
+
+    <script src="stylehub-final-ui.js?v=32" defer></script>
+</body>
+</html>

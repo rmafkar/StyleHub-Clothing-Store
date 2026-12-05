@@ -1,0 +1,13 @@
+/* StyleHub Step 30 – only contact form status; keep original style.css unchanged. */
+.contact-form-status {
+  margin-top: 14px;
+  min-height: 1.5em;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #5F7064;
+}
+.contact-form-status.is-error { color: #B74A4A; }
+.contact-form-status.is-success { color: #2F7D4C; }
+.contact-form-container button:disabled,
+#contact-form button:disabled { opacity: 0.65; cursor: not-allowed; }

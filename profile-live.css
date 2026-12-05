@@ -1,0 +1,21 @@
+/* StyleHub Step 28: small additions to the existing account design */
+#customer-profile-form.sh-profile-editing input:not([readonly]) {
+    background: #ffffff;
+    border-color: #78A67A;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+#customer-profile-form.sh-profile-editing input:not([readonly]):focus {
+    outline: none;
+    border-color: #5F8F61;
+    box-shadow: 0 0 0 3px rgba(95, 143, 97, .14);
+}
+#customer-profile-form .dashboard-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+#profile-cancel-button[hidden] { display: none !important; }
+#profile-cancel-button { cursor: pointer; }
+#profile-update-message.sh-profile-error { color: #B74A4A; }
+#profile-update-message.sh-profile-success { color: #28734e; }

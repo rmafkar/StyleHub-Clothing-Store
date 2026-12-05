@@ -1,0 +1,4 @@
+# _auth.php is a helper, not a public page.
+<Files "_auth.php">
+    Require all denied
+</Files>

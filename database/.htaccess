@@ -1,0 +1,2 @@
+# Prevent direct HTTP requests; PHP require/include via filesystem still works.
+Require all denied

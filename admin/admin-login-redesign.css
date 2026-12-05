@@ -1,0 +1,100 @@
+/* StyleHub Admin Sign In – White + Soft Green Two-Column Layout
+   Presentation only: does not replace the existing PHP form/login logic. */
+
+body {
+    margin: 0;
+    display: block !important;
+    min-height: 100vh;
+    background: #f8fbf8;
+}
+
+.sh-admin-login-layout,
+.sh-admin-login-layout * {
+    box-sizing: border-box;
+}
+
+.sh-admin-login-layout {
+    width: min(100%, 1540px);
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: clamp(18px, 3vw, 38px);
+    display: grid;
+    grid-template-columns: minmax(320px, .95fr) minmax(0, 1.05fr);
+    gap: clamp(20px, 4vw, 68px);
+    align-items: stretch;
+}
+
+.sh-admin-login-photo {
+    min-height: 620px;
+    background: #eef5ec url("../images/stylehub-admin-fashion.jpg") center center / cover no-repeat;
+    border-radius: 24px 125px 24px 24px;
+    box-shadow: 0 15px 35px rgba(35, 66, 53, .08);
+}
+
+.sh-admin-login-panel {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(14px, 3vw, 32px);
+}
+
+/* Works with the existing outer sign-in card or <main>, regardless of its class. */
+.sh-admin-login-panel > * {
+    width: 100% !important;
+    max-width: 520px !important;
+    min-height: 0 !important;
+    margin: 0 auto !important;
+}
+
+.sh-admin-login-panel input:not([type="checkbox"]):not([type="radio"]),
+.sh-admin-login-panel select {
+    border-color: #d8e6da;
+    background-color: #f8fcf8;
+}
+
+.sh-admin-login-panel input:focus-visible,
+.sh-admin-login-panel select:focus-visible {
+    outline: 2px solid #94bb9b;
+    outline-offset: 2px;
+}
+
+.sh-admin-login-panel button[type="submit"],
+.sh-admin-login-panel input[type="submit"] {
+    background-color: #234235;
+    border-color: #234235;
+    color: #fff;
+}
+
+.sh-admin-login-panel button[type="submit"]:hover,
+.sh-admin-login-panel input[type="submit"]:hover {
+    background-color: #35694b;
+    border-color: #35694b;
+}
+
+@media (max-width: 820px) {
+    .sh-admin-login-layout {
+        grid-template-columns: 1fr;
+        min-height: 100vh;
+        padding: 16px;
+        gap: 16px;
+    }
+
+    .sh-admin-login-photo {
+        min-height: 0;
+        height: 230px;
+        border-radius: 24px 90px 24px 24px;
+        background-position: center 43%;
+    }
+
+    .sh-admin-login-panel {
+        padding: 8px;
+    }
+}
+
+@media (max-width: 480px) {
+    .sh-admin-login-photo {
+        height: 170px;
+        border-radius: 18px 70px 18px 18px;
+    }
+}

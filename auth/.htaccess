@@ -1,0 +1,5 @@
+# Keep the public login/logout/status/register endpoints accessible.
+# Prevent direct access to the shared session helper.
+<Files "session.php">
+    Require all denied
+</Files>

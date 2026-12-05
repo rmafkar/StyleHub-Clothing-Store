@@ -1,0 +1,1003 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Explore the StyleHub fashion gallery. Discover men's clothing, women's clothing and everyday accessories.">
+
+    <meta name="theme-color" content="#182A35">
+
+    <title>Fashion Gallery | StyleHub Clothing Store</title>
+
+    <!-- Shared CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Shared JavaScript -->
+    <script src="script.js" defer></script>
+    <script src="auth-ui.js" defer></script>
+    <link rel="stylesheet" href="gallery-live.css?v=31">
+
+    <link rel="stylesheet" href="stylehub-final-ui.css?v=32">
+</head>
+
+<body>
+
+    <script src="gallery-live.js?v=31" defer></script>
+
+    <!-- ==================================
+         HEADER AND NAVIGATION
+    =================================== -->
+
+    <header class="site-header" id="site-header">
+
+        <div class="header-container">
+
+            <!-- Brand Logo -->
+
+            <div class="site-logo">
+                <img src="images/stylehub-logo-round.png"
+                    alt="StyleHub Logo"
+                    class="site-logo-icon">
+
+                <span class="site-logo-text">
+                    STYLE<span class="logo-hub">HUB</span>
+                </span>
+            </div>
+
+
+            <!-- Mobile Menu Button -->
+            <button
+                type="button"
+                class="mobile-menu-toggle"
+                id="mobile-menu-toggle"
+                aria-label="Open navigation menu"
+                aria-controls="main-navigation"
+                aria-expanded="false">
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </button>
+
+            <!-- Main Navigation -->
+            <nav class="main-navigation"
+                 id="main-navigation"
+                 aria-label="Main Navigation">
+
+                <ul class="navigation-list">
+
+                    <li>
+                        <a href="index.html"
+                           class="nav-link">
+                            Home
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="about.html"
+                           class="nav-link">
+                            About Us
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="products.html"
+                           class="nav-link">
+                            Products
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="cart.html"
+                           class="nav-link">
+                            Cart
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="gallery.html"
+                           class="nav-link active"
+                           aria-current="page">
+                            Gallery
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="contact.html"
+                           class="nav-link">
+                            Contact Us
+                        </a>
+                    </li>
+
+                </ul>
+
+            </nav>
+
+            <!-- Header Actions -->
+            <div class="header-actions">
+
+                <a href="cart.html"
+                   class="cart-link"
+                   aria-label="View shopping cart">
+
+                    <span class="cart-icon"
+                          aria-hidden="true">
+                        🛒
+                    </span>
+
+                    <span class="cart-count"
+                          id="cart-count"
+                          aria-label="Items in cart">
+                        0
+                    </span>
+
+                </a>
+
+                <!-- Login Only -->
+                <a href="login.html"
+                   class="login-button">
+                    Login
+                </a>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <main id="main-content">
+
+
+        <!-- ==================================
+             GALLERY INTRODUCTION
+        =================================== -->
+
+        <section class="gallery-intro-section"
+                 aria-labelledby="gallery-intro-heading">
+
+            <div class="section-container">
+
+                <div class="section-heading center-heading">
+
+                    <p class="section-label">
+                        EXPLORE OUR STYLE
+                    </p>
+
+                    <h2 id="gallery-intro-heading">
+                        The StyleHub Collection
+                    </h2>
+
+                    <p class="section-description">
+                        Browse our fashion gallery featuring
+                        clothing, everyday essentials and
+                        accessories. Select a category
+                        to explore different looks.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================
+             GALLERY FILTER AND IMAGE GRID
+        =================================== -->
+
+        <section class="gallery-section"
+                 aria-labelledby="gallery-grid-heading">
+
+            <div class="section-container">
+
+                <h2 id="gallery-grid-heading"
+                    class="visually-hidden">
+                    Clothing Collection Gallery
+                </h2>
+
+                <!-- Gallery Category Filters -->
+                <div class="gallery-filter-container">
+
+                    <div class="gallery-filter-buttons"
+                         id="gallery-filter-buttons"
+                         role="group"
+                         aria-label="Filter gallery by category">
+
+                        <button
+                            type="button"
+                            class="gallery-filter-button active"
+                            data-gallery-filter="all"
+                            aria-pressed="true">
+
+                            All Collections
+
+                        </button>
+
+                        <button
+                            type="button"
+                            class="gallery-filter-button"
+                            data-gallery-filter="men"
+                            aria-pressed="false">
+
+                            Men's Fashion
+
+                        </button>
+
+                        <button
+                            type="button"
+                            class="gallery-filter-button"
+                            data-gallery-filter="women"
+                            aria-pressed="false">
+
+                            Women's Fashion
+
+                        </button>
+
+                        <button
+                            type="button"
+                            class="gallery-filter-button"
+                            data-gallery-filter="accessories"
+                            aria-pressed="false">
+
+                            Accessories
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Gallery Results -->
+                <p class="gallery-results"
+                   id="gallery-results"
+                   role="status"
+                   aria-live="polite">
+
+                    Explore our fashion gallery
+
+                </p>
+
+
+                <!-- ========================
+                     GALLERY IMAGE GRID
+                ========================= -->
+
+                <div class="gallery-grid"
+                     id="gallery-grid">
+
+
+                    <!-- GALLERY IMAGE 01 -->
+                    <figure class="gallery-item"
+                            data-gallery-item
+                            data-category="men">
+
+                        <a href="images/gallery-men-01.jpg"
+                           class="gallery-image-link"
+                           data-gallery-lightbox
+                           data-caption="Men's Everyday Collection">
+
+                            <img
+                                src="images/gallery-men-01.jpg"
+                                alt="Men's casual outfit featuring everyday clothing"
+                                width="600"
+                                height="750"
+                                loading="lazy">
+
+                            <span class="gallery-image-overlay">
+                                View Image
+                            </span>
+
+                        </a>
+
+                        <figcaption class="gallery-caption">
+
+                            <span class="gallery-category">
+                                MEN'S FASHION
+                            </span>
+
+                            <h3>
+                                Everyday Essentials
+                            </h3>
+
+                            <p>
+                                Casual styles for everyday wear.
+                            </p>
+
+                        </figcaption>
+
+                    </figure>
+
+
+                    <!-- GALLERY IMAGE 02 -->
+                    <figure class="gallery-item"
+                            data-gallery-item
+                            data-category="women">
+
+                        <a href="images/gallery-women-01.jpg"
+                           class="gallery-image-link"
+                           data-gallery-lightbox
+                           data-caption="Women's Modern Collection">
+
+                            <img
+                                src="images/gallery-women-01.jpg"
+                                alt="Women's modern casual fashion outfit"
+                                width="600"
+                                height="750"
+                                loading="lazy">
+
+                            <span class="gallery-image-overlay">
+                                View Image
+                            </span>
+
+                        </a>
+
+                        <figcaption class="gallery-caption">
+
+                            <span class="gallery-category">
+                                WOMEN'S FASHION
+                            </span>
+
+                            <h3>
+                                Modern Everyday Style
+                            </h3>
+
+                            <p>
+                                Simple outfits with a modern look.
+                            </p>
+
+                        </figcaption>
+
+                    </figure>
+
+
+                    <!-- GALLERY IMAGE 03 -->
+                    <figure class="gallery-item"
+                            data-gallery-item
+                            data-category="accessories">
+
+                        <a href="images/gallery-accessories-01.jpg"
+                           class="gallery-image-link"
+                           data-gallery-lightbox
+                           data-caption="StyleHub Accessories Collection">
+
+                            <img
+                                src="images/gallery-accessories-01.jpg"
+                                alt="Fashion accessories arranged for a product display"
+                                width="600"
+                                height="750"
+                                loading="lazy">
+
+                            <span class="gallery-image-overlay">
+                                View Image
+                            </span>
+
+                        </a>
+
+                        <figcaption class="gallery-caption">
+
+                            <span class="gallery-category">
+                                ACCESSORIES
+                            </span>
+
+                            <h3>
+                                Everyday Accessories
+                            </h3>
+
+                            <p>
+                                Details that complete your look.
+                            </p>
+
+                        </figcaption>
+
+                    </figure>
+
+
+                    <!-- GALLERY IMAGE 04 -->
+                    <figure class="gallery-item"
+                            data-gallery-item
+                            data-category="women">
+
+                        <a href="images/gallery-women-02.jpg"
+                           class="gallery-image-link"
+                           data-gallery-lightbox
+                           data-caption="Women's Casual Collection">
+
+                            <img
+                                src="images/gallery-women-02.jpg"
+                                alt="Women's casual clothing styled for everyday occasions"
+                                width="600"
+                                height="750"
+                                loading="lazy">
+
+                            <span class="gallery-image-overlay">
+                                View Image
+                            </span>
+
+                        </a>
+
+                        <figcaption class="gallery-caption">
+
+                            <span class="gallery-category">
+                                WOMEN'S FASHION
+                            </span>
+
+                            <h3>
+                                Casual Collection
+                            </h3>
+
+                            <p>
+                                Comfortable styles for daily wear.
+                            </p>
+
+                        </figcaption>
+
+                    </figure>
+
+
+                    <!-- GALLERY IMAGE 05 -->
+                    <figure class="gallery-item"
+                            data-gallery-item
+                            data-category="men">
+
+                        <a href="images/gallery-men-02.jpg"
+                           class="gallery-image-link"
+                           data-gallery-lightbox
+                           data-caption="Men's Smart Casual Collection">
+
+                            <img
+                                src="images/gallery-men-02.jpg"
+                                alt="Men's smart casual outfit with a modern shirt and trousers"
+                                width="600"
+                                height="750"
+                                loading="lazy">
+
+                            <span class="gallery-image-overlay">
+                                View Image
+                            </span>
+
+                        </a>
+
+                        <figcaption class="gallery-caption">
+
+                            <span class="gallery-category">
+                                MEN'S FASHION
+                            </span>
+
+                            <h3>
+                                Smart Casual Looks
+                            </h3>
+
+                            <p>
+                                Everyday comfort with a smart finish.
+                            </p>
+
+                        </figcaption>
+
+                    </figure>
+
+
+                    <!-- GALLERY IMAGE 06 -->
+                    <figure class="gallery-item"
+                            data-gallery-item
+                            data-category="accessories">
+
+                        <a href="images/gallery-accessories-02.jpg"
+                           class="gallery-image-link"
+                           data-gallery-lightbox
+                           data-caption="Bags and Accessories">
+
+                            <img
+                                src="images/gallery-accessories-02.jpg"
+                                alt="Fashion bags and accessories displayed together"
+                                width="600"
+                                height="750"
+                                loading="lazy">
+
+                            <span class="gallery-image-overlay">
+                                View Image
+                            </span>
+
+                        </a>
+
+                        <figcaption class="gallery-caption">
+
+                            <span class="gallery-category">
+                                ACCESSORIES
+                            </span>
+
+                            <h3>
+                                Bags and Essentials
+                            </h3>
+
+                            <p>
+                                Practical accessories for daily use.
+                            </p>
+
+                        </figcaption>
+
+                    </figure>
+
+
+                    <!-- GALLERY IMAGE 07 -->
+                    <figure class="gallery-item"
+                            data-gallery-item
+                            data-category="men">
+
+                        <a href="images/gallery-men-03.jpg"
+                           class="gallery-image-link"
+                           data-gallery-lightbox
+                           data-caption="Men's Relaxed Fashion">
+
+                            <img
+                                src="images/gallery-men-03.jpg"
+                                alt="Relaxed men's fashion outfit with everyday essentials"
+                                width="600"
+                                height="750"
+                                loading="lazy">
+
+                            <span class="gallery-image-overlay">
+                                View Image
+                            </span>
+
+                        </a>
+
+                        <figcaption class="gallery-caption">
+
+                            <span class="gallery-category">
+                                MEN'S FASHION
+                            </span>
+
+                            <h3>
+                                Relaxed Fashion
+                            </h3>
+
+                            <p>
+                                Easy-to-style everyday outfits.
+                            </p>
+
+                        </figcaption>
+
+                    </figure>
+
+
+                    <!-- GALLERY IMAGE 08 -->
+                    <figure class="gallery-item"
+                            data-gallery-item
+                            data-category="women">
+
+                        <a href="images/gallery-women-03.jpg"
+                           class="gallery-image-link"
+                           data-gallery-lightbox
+                           data-caption="Women's Contemporary Collection">
+
+                            <img
+                                src="images/gallery-women-03.jpg"
+                                alt="Contemporary women's outfit featuring neutral clothing"
+                                width="600"
+                                height="750"
+                                loading="lazy">
+
+                            <span class="gallery-image-overlay">
+                                View Image
+                            </span>
+
+                        </a>
+
+                        <figcaption class="gallery-caption">
+
+                            <span class="gallery-category">
+                                WOMEN'S FASHION
+                            </span>
+
+                            <h3>
+                                Contemporary Collection
+                            </h3>
+
+                            <p>
+                                Fresh looks for everyday occasions.
+                            </p>
+
+                        </figcaption>
+
+                    </figure>
+
+
+                    <!-- GALLERY IMAGE 09 -->
+                    <figure class="gallery-item"
+                            data-gallery-item
+                            data-category="accessories">
+
+                        <a href="images/gallery-accessories-03.jpg"
+                           class="gallery-image-link"
+                           data-gallery-lightbox
+                           data-caption="Fashion Accessories Edit">
+
+                            <img
+                                src="images/gallery-accessories-03.jpg"
+                                alt="Selection of modern fashion accessories"
+                                width="600"
+                                height="750"
+                                loading="lazy">
+
+                            <span class="gallery-image-overlay">
+                                View Image
+                            </span>
+
+                        </a>
+
+                        <figcaption class="gallery-caption">
+
+                            <span class="gallery-category">
+                                ACCESSORIES
+                            </span>
+
+                            <h3>
+                                The Accessories Edit
+                            </h3>
+
+                            <p>
+                                Explore accessories for different styles.
+                            </p>
+
+                        </figcaption>
+
+                    </figure>
+
+                </div>
+
+
+                <!-- No Gallery Results -->
+                <div class="gallery-empty"
+                     id="gallery-empty"
+                     role="status"
+                     hidden>
+
+                    <h3>
+                        No Images Found
+                    </h3>
+
+                    <p>
+                        There are no gallery images
+                        available in this category.
+                    </p>
+
+                    <button
+                        type="button"
+                        class="btn btn-outline"
+                        id="gallery-reset-button">
+
+                        View All Collections
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================
+             IMAGE LIGHTBOX
+        =================================== -->
+
+        <!--
+            The shared JavaScript will open this
+            dialog when a gallery image is selected.
+
+            It must handle:
+            - Open and close
+            - Previous and next images
+            - Keyboard navigation
+            - Focus management
+        -->
+
+        <dialog class="gallery-lightbox"
+                id="gallery-lightbox"
+                aria-labelledby="lightbox-caption">
+
+            <div class="lightbox-container">
+
+                <!-- Close Button -->
+                <button
+                    type="button"
+                    class="lightbox-close"
+                    id="lightbox-close"
+                    aria-label="Close image preview">
+
+                    &times;
+
+                </button>
+
+
+                <!-- Previous Image -->
+                <button
+                    type="button"
+                    class="lightbox-previous"
+                    id="lightbox-previous"
+                    aria-label="View previous image">
+
+                    &#10094;
+
+                </button>
+
+
+                <!-- Main Preview Image -->
+                <figure class="lightbox-figure">
+
+                    <img
+                        src="images/gallery-men-01.jpg"
+                        alt="Gallery image preview"
+                        id="lightbox-image"
+                        width="900"
+                        height="1100">
+
+                    <figcaption
+                        id="lightbox-caption"
+                        class="lightbox-caption">
+
+                        Men's Everyday Collection
+
+                    </figcaption>
+
+                </figure>
+
+
+                <!-- Next Image -->
+                <button
+                    type="button"
+                    class="lightbox-next"
+                    id="lightbox-next"
+                    aria-label="View next image">
+
+                    &#10095;
+
+                </button>
+
+            </div>
+
+        </dialog>
+
+
+        <!-- ==================================
+             SHOP COLLECTION CTA
+        =================================== -->
+
+        <section class="collection-banner gallery-cta"
+                 aria-labelledby="gallery-cta-heading">
+
+            <div class="collection-container">
+
+                <div class="collection-text">
+
+                    <p class="section-label">
+                        INSPIRED BY STYLEHUB
+                    </p>
+
+                    <h2 id="gallery-cta-heading">
+                        Found Your Inspiration?
+                    </h2>
+
+                    <p>
+                        Explore the StyleHub product
+                        collection and discover clothing
+                        and accessories that match
+                        your favourite looks.
+                    </p>
+
+                    <a href="products.html"
+                       class="btn btn-primary">
+
+                        Shop Our Collection
+
+                    </a>
+
+                </div>
+
+
+                <div class="collection-image">
+
+                    <img
+                        src="images/stylehub-gallery-inspiration.jpg"
+                        alt="StyleHub everyday fashion collection"
+                        width="700"
+                        height="550"
+                        loading="lazy">
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================
+             CONTACT CTA
+        =================================== -->
+
+        <section class="about-contact-section"
+                 aria-labelledby="gallery-contact-heading">
+
+            <div class="section-container">
+
+                <div class="about-contact-container">
+
+                    <p class="section-label">
+                        CONNECT WITH US
+                    </p>
+
+                    <h2 id="gallery-contact-heading">
+                        Looking for Something Specific?
+                    </h2>
+
+                    <p>
+                        Have a question about our clothing
+                        collections, product styles
+                        or availability?
+                        Contact StyleHub for assistance.
+                    </p>
+
+                    <a href="contact.html"
+                       class="btn btn-outline">
+
+                        Contact Us
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ==================================
+         FOOTER
+    =================================== -->
+
+    <footer class="site-footer">
+
+        <div class="footer-container">
+
+            <!-- Brand Information -->
+            <div class="footer-brand">
+
+                <a href="index.html"
+                   class="footer-logo">
+
+                    STYLE<span>HUB</span>
+
+                </a>
+
+                <p>
+                    Discover clothing, everyday essentials
+                    and accessories for your personal style.
+                </p>
+
+            </div>
+
+
+            <!-- Quick Links -->
+            <div class="footer-column">
+
+                <h3>
+                    Quick Links
+                </h3>
+
+                <ul>
+
+                    <li>
+                        <a href="index.html">
+                            Home
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="about.html">
+                            About Us
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="products.html">
+                            Products
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="gallery.html">
+                            Gallery
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- Customer Support -->
+            <div class="footer-column">
+
+                <h3>
+                    Customer Support
+                </h3>
+
+                <ul>
+
+                    <li>
+                        <a href="contact.html">
+                            Contact Us
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="cart.html">
+                            Shopping Cart
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="login.html">
+                            My Account
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- Store Information -->
+            <div class="footer-column">
+
+                <h3>
+                    StyleHub
+                </h3>
+
+                <p>
+                    Your destination for modern
+                    everyday fashion.
+                </p>
+
+                <a href="contact.html"
+                   class="footer-contact-link">
+
+                    Get in Touch
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+
+            <p>
+                &copy; 2026 StyleHub.
+                All rights reserved.
+            </p>
+
+            <p>
+                StyleHub Clothing Store
+            </p>
+
+        </div>
+
+    </footer>
+
+    <script src="stylehub-final-ui.js?v=32" defer></script>
+</body>
+</html>

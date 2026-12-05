@@ -1,0 +1,996 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Complete your StyleHub clothing order. Review your products and enter your delivery information.">
+
+    <meta name="theme-color" content="#182A35">
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <title>Checkout | StyleHub Clothing Store</title>
+
+    <!-- Shared CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Shared JavaScript -->
+    <script src="script.js" defer></script>
+    <script src="checkout-handler.js" defer></script>
+    <script src="auth-ui.js" defer></script>
+    
+
+</head>
+
+<body>
+
+    <!-- ==================================
+         HEADER AND NAVIGATION
+    =================================== -->
+
+    <header class="site-header" id="site-header">
+
+        <div class="header-container">
+
+            <!-- Brand Logo -->
+
+                <div class="site-logo">
+                    <img src="images/stylehub-logo-round.png"
+                        alt="StyleHub Logo"
+                        class="site-logo-icon">
+
+                    <span class="site-logo-text">
+                        STYLE<span class="logo-hub">HUB</span>
+                    </span>
+                </div>
+
+
+            <!-- Mobile Menu Button -->
+            <button
+                type="button"
+                class="mobile-menu-toggle"
+                id="mobile-menu-toggle"
+                aria-label="Open navigation menu"
+                aria-controls="main-navigation"
+                aria-expanded="false">
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </button>
+
+            <!-- Main Navigation -->
+            <nav class="main-navigation"
+                 id="main-navigation"
+                 aria-label="Main Navigation">
+
+                <ul class="navigation-list">
+
+                    <li>
+                        <a href="index.html"
+                           class="nav-link">
+                            Home
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="about.html"
+                           class="nav-link">
+                            About Us
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="products.html"
+                           class="nav-link">
+                            Products
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="cart.html"
+                           class="nav-link active">
+                            Cart
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="gallery.html"
+                           class="nav-link">
+                            Gallery
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="contact.html"
+                           class="nav-link">
+                            Contact Us
+                        </a>
+                    </li>
+
+                </ul>
+
+            </nav>
+
+            <!-- Customer Actions -->
+            <div class="header-actions">
+
+                <a href="cart.html"
+                   class="cart-link"
+                   aria-label="View shopping cart">
+
+                    <span class="cart-icon"
+                          aria-hidden="true">
+                        🛒
+                    </span>
+
+                    <span class="cart-count"
+                          id="cart-count"
+                          aria-label="Items in cart">
+                        0
+                    </span>
+
+                </a>
+
+                <!-- Login Only -->
+                <a href="login.html"
+                   class="login-button">
+                    Login
+                </a>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <main id="main-content">
+
+        <!-- ==================================
+             CHECKOUT CONTENT
+        =================================== -->
+
+        <section class="checkout-section"
+                 aria-labelledby="checkout-form-heading">
+
+            <div class="section-container">
+
+                <!-- Checkout Progress -->
+                <nav class="checkout-progress"
+                     aria-label="Checkout progress">
+
+                    <ol class="checkout-progress-list">
+
+                        <li class="progress-step completed">
+                            <span class="progress-number">01</span>
+                            <span>Shopping Cart</span>
+                        </li>
+
+                        <li class="progress-step active"
+                            aria-current="step">
+                            <span class="progress-number">02</span>
+                            <span>Customer Details</span>
+                        </li>
+
+                        <li class="progress-step">
+                            <span class="progress-number">03</span>
+                            <span>Confirmation</span>
+                        </li>
+
+                    </ol>
+
+                </nav>
+
+
+                <!-- Empty Cart Warning -->
+                <div class="checkout-empty"
+                     id="checkout-empty"
+                     hidden>
+
+                    <h2>Your Cart Is Empty</h2>
+
+                    <p>
+                        Please add products to your
+                        shopping cart before continuing
+                        to checkout.
+                    </p>
+
+                    <a href="products.html"
+                       class="btn btn-primary">
+                        Explore Products
+                    </a>
+
+                </div>
+
+
+                <div class="checkout-layout"
+                     id="checkout-layout">
+
+<!-- Step 03: Order Confirmation -->
+<section
+    class="checkout-confirmation"
+    id="checkout-confirmation"
+    aria-labelledby="checkout-confirmation-heading"
+    role="status"
+    tabindex="-1"
+    hidden
+>
+    <span class="checkout-confirmation-mark"
+          aria-hidden="true">✓</span>
+
+    <p class="section-label">ORDER RECEIVED</p>
+
+    <h2 id="checkout-confirmation-heading">
+        Your order was submitted successfully!
+    </h2>
+
+    <p class="checkout-confirmation-lead">
+        Thank you for shopping with StyleHub.
+        Your order has been saved.
+        Payment has not been collected yet.
+    </p>
+
+    <dl class="checkout-confirmation-details">
+        <div>
+            <dt>Order Number</dt>
+            <dd id="confirmed-order-number">—</dd>
+        </div>
+
+        <div>
+            <dt>Order Total</dt>
+            <dd id="confirmed-order-total">—</dd>
+        </div>
+
+        <div>
+            <dt>Payment Method</dt>
+            <dd>Cash on Delivery (Demo)</dd>
+        </div>
+
+        <div>
+            <dt>Payment Status</dt>
+            <dd>Unpaid</dd>
+        </div>
+    </dl>
+
+    <p class="checkout-confirmation-note">
+        Delivery charges and product availability
+        are subject to confirmation.
+        You can review your order in your account.
+    </p>
+
+    <div class="checkout-confirmation-actions">
+        <a href="account.php#account-orders"
+           class="btn btn-primary">
+            View My Orders
+        </a>
+
+        <a href="products.html"
+           class="btn btn-outline">
+            Continue Shopping
+        </a>
+    </div>
+</section>
+
+
+                    <!-- ========================
+                         CUSTOMER INFORMATION
+                    ========================= -->
+
+                    <div class="checkout-main">
+
+                        <!-- Checkout Header -->
+                        <div class="checkout-intro">
+
+                            <p class="section-label">
+                                YOUR INFORMATION
+                            </p>
+
+                            <h2 id="checkout-form-heading">
+                                Checkout Details
+                            </h2>
+
+                            <p>
+                                Enter your contact and
+                                delivery information below
+                                to continue your order.
+                            </p>
+
+                        </div>
+
+
+                        <!-- Guest Checkout -->
+                        <div class="guest-checkout-notice">
+
+                            <div class="guest-checkout-content">
+
+                                <h3>
+                                    Checking Out as a Guest?
+                                </h3>
+
+                                <p>
+                                    You can provide your details
+                                    and continue without creating
+                                    a StyleHub account.
+                                </p>
+
+                            </div>
+
+                            <a href="login.html">
+                                Already have an account? Login
+                            </a>
+
+                        </div>
+
+
+                        <!-- ========================
+                             CHECKOUT FORM
+                        ========================= -->
+
+                        <!--
+                            The server-side endpoint will
+                            be created using PHP.
+
+                            It must verify the cart from
+                            trusted server-side data,
+                            validate stock and prices,
+                            and protect the request
+                            against CSRF.
+
+                            Do not enable order submission
+                            until the PHP/MySQL backend
+                            is implemented and tested.
+                        -->
+
+                        <form
+                            id="checkout-form"
+                            class="checkout-form"
+                            action="place-order.php"
+                            method="post">
+
+                            <!-- ========================
+                                 CONTACT INFORMATION
+                            ========================= -->
+
+                            <fieldset class="checkout-fieldset">
+
+                                <legend>
+                                    Contact Information
+                                </legend>
+
+                                <div class="form-row">
+
+                                    <!-- First Name -->
+                                    <div class="form-group">
+
+                                        <label for="first-name">
+                                            First Name
+                                            <span aria-hidden="true">*</span>
+                                        </label>
+
+                                        <input
+                                            type="text"
+                                            id="first-name"
+                                            name="first_name"
+                                            autocomplete="given-name"
+                                            placeholder="Enter first name"
+                                            maxlength="80"
+                                            required>
+
+                                    </div>
+
+
+                                    <!-- Last Name -->
+                                    <div class="form-group">
+
+                                        <label for="last-name">
+                                            Last Name
+                                            <span aria-hidden="true">*</span>
+                                        </label>
+
+                                        <input
+                                            type="text"
+                                            id="last-name"
+                                            name="last_name"
+                                            autocomplete="family-name"
+                                            placeholder="Enter last name"
+                                            maxlength="80"
+                                            required>
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="form-row">
+
+                                    <!-- Email Address -->
+                                    <div class="form-group">
+
+                                        <label for="checkout-email">
+                                            Email Address
+                                            <span aria-hidden="true">*</span>
+                                        </label>
+
+                                        <input
+                                            type="email"
+                                            id="checkout-email"
+                                            name="email"
+                                            autocomplete="email"
+                                            placeholder="you@example.com"
+                                            maxlength="254"
+                                            required>
+
+                                    </div>
+
+
+                                    <!-- Phone Number -->
+                                    <div class="form-group">
+
+                                        <label for="checkout-phone">
+                                            Phone Number
+                                            <span aria-hidden="true">*</span>
+                                        </label>
+
+                                        <input
+                                            type="tel"
+                                            id="checkout-phone"
+                                            name="phone"
+                                            autocomplete="tel"
+                                            placeholder="Enter phone number"
+                                            maxlength="25"
+                                            required>
+
+                                    </div>
+
+                                </div>
+
+                            </fieldset>
+
+
+                            <!-- ========================
+                                 DELIVERY INFORMATION
+                            ========================= -->
+
+                            <fieldset class="checkout-fieldset">
+
+                                <legend>
+                                    Delivery Information
+                                </legend>
+
+
+                                <!-- Address Line 1 -->
+                                <div class="form-group">
+
+                                    <label for="address-line-1">
+                                        Street Address
+                                        <span aria-hidden="true">*</span>
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="address-line-1"
+                                        name="address_line_1"
+                                        autocomplete="address-line1"
+                                        placeholder="House number and street"
+                                        maxlength="200"
+                                        required>
+
+                                </div>
+
+
+                                <!-- Address Line 2 -->
+                                <div class="form-group">
+
+                                    <label for="address-line-2">
+                                        Apartment / Building
+                                        <span class="optional-label">
+                                            (Optional)
+                                        </span>
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="address-line-2"
+                                        name="address_line_2"
+                                        autocomplete="address-line2"
+                                        placeholder="Apartment, floor or building"
+                                        maxlength="200">
+
+                                </div>
+
+
+                                <div class="form-row">
+
+                                    <!-- City -->
+                                    <div class="form-group">
+
+                                        <label for="delivery-city">
+                                            City / Town
+                                            <span aria-hidden="true">*</span>
+                                        </label>
+
+                                        <input
+                                            type="text"
+                                            id="delivery-city"
+                                            name="city"
+                                            autocomplete="address-level2"
+                                            placeholder="Enter city"
+                                            maxlength="100"
+                                            required>
+
+                                    </div>
+
+
+                                    <!-- District -->
+                                    <div class="form-group">
+
+                                        <label for="delivery-district">
+                                            District
+                                            <span aria-hidden="true">*</span>
+                                        </label>
+
+                                        <input
+                                            type="text"
+                                            id="delivery-district"
+                                            name="district"
+                                            autocomplete="address-level1"
+                                            placeholder="Enter district"
+                                            maxlength="100"
+                                            required>
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="form-row">
+
+                                    <!-- Postal Code -->
+                                    <div class="form-group">
+
+                                        <label for="postal-code">
+                                            Postal Code
+                                            <span class="optional-label">
+                                                (Optional)
+                                            </span>
+                                        </label>
+
+                                        <input
+                                            type="text"
+                                            id="postal-code"
+                                            name="postal_code"
+                                            autocomplete="postal-code"
+                                            inputmode="numeric"
+                                            placeholder="Postal code"
+                                            maxlength="12">
+
+                                    </div>
+
+
+                                    <!-- Country -->
+                                    <div class="form-group">
+
+                                        <label for="delivery-country">
+                                            Country
+                                            <span aria-hidden="true">*</span>
+                                        </label>
+
+                                        <select
+                                            id="delivery-country"
+                                            name="country"
+                                            autocomplete="country"
+                                            required>
+
+                                            <option value="LK" selected>
+                                                Sri Lanka
+                                            </option>
+
+                                        </select>
+
+                                    </div>
+
+                                </div>
+
+                            </fieldset>
+
+
+                            <!-- ========================
+                                 ORDER NOTES
+                            ========================= -->
+
+                            <fieldset class="checkout-fieldset">
+
+                                <legend>
+                                    Additional Information
+                                </legend>
+
+                                <div class="form-group">
+
+                                    <label for="order-notes">
+                                        Order Notes
+                                        <span class="optional-label">
+                                            (Optional)
+                                        </span>
+                                    </label>
+
+                                    <textarea
+                                        id="order-notes"
+                                        name="order_notes"
+                                        rows="5"
+                                        maxlength="1000"
+                                        placeholder="Additional delivery instructions or order information"></textarea>
+
+                                </div>
+
+                            </fieldset>
+
+
+                            <!-- ========================
+                                 TERMS AND CONDITIONS
+                            ========================= -->
+
+                            <div class="checkout-agreement">
+
+                                <label for="terms-agreement"
+                                       class="checkbox-label">
+
+                                    <input
+                                        type="checkbox"
+                                        id="terms-agreement"
+                                        name="terms_accepted"
+                                        value="1"
+                                        required>
+
+                                    <span>
+                                        I confirm that the information
+                                        provided is correct and agree
+                                        to the store's order terms
+                                        shown before submission.
+                                    </span>
+
+                                </label>
+
+                            </div>
+
+
+                            <!-- ========================
+                                 FORM ACTIONS
+                            ========================= -->
+
+                            <div class="checkout-form-actions">
+
+                                <a href="cart.html"
+                                   class="btn btn-outline">
+                                    Back to Cart
+                                </a>
+
+                                <!--
+                                    Disabled until backend,
+                                    cart validation and terms
+                                    confirmation are functional.
+                                -->
+
+                                <button
+                                    type="submit"
+                                    class="btn btn-primary place-order-button"
+                                    id="place-order-button"
+                                    disabled>
+
+                                    Place Order
+
+                                </button>
+
+                            </div>
+
+
+                            <!-- Order Feedback -->
+                            <p
+                                id="checkout-message"
+                                class="checkout-message"
+                                role="status"
+                                aria-live="polite">
+
+                                Order submission will be available
+                                after the checkout service is
+                                connected.
+
+                            </p>
+
+                        </form>
+
+                    </div>
+
+
+                    <!-- ========================
+                         ORDER SUMMARY
+                    ========================= -->
+
+                    <aside class="checkout-summary"
+                           aria-labelledby="checkout-summary-heading">
+
+                        <div class="checkout-summary-container">
+
+                            <p class="section-label">
+                                REVIEW YOUR ORDER
+                            </p>
+
+                            <h2 id="checkout-summary-heading">
+                                Order Summary
+                            </h2>
+
+
+                            <!--
+                                The shared script.js will
+                                read the selected cart
+                                and render items here.
+
+                                The PHP backend must
+                                calculate prices again.
+                            -->
+
+                            <div class="checkout-summary-items"
+                                 id="checkout-summary-items"
+                                 aria-live="polite">
+
+                                <p class="summary-loading">
+                                    Your selected products
+                                    will appear here.
+                                </p>
+
+                            </div>
+
+
+                            <hr class="summary-divider">
+
+
+                            <!-- Subtotal -->
+                            <div class="summary-row">
+
+                                <span>Subtotal</span>
+
+                                <span id="checkout-subtotal">
+                                    LKR 0
+                                </span>
+
+                            </div>
+
+
+                            <!-- Delivery -->
+                            <div class="summary-row">
+
+                                <span>Delivery</span>
+
+                                <span id="checkout-delivery">
+                                    To be confirmed
+                                </span>
+
+                            </div>
+
+
+                            <hr class="summary-divider">
+
+
+                            <!-- Estimated Total -->
+                            <div class="summary-row summary-total">
+
+                                <strong>
+                                    Estimated Total
+                                </strong>
+
+                                <strong id="checkout-total">
+                                    LKR 0
+                                </strong>
+
+                            </div>
+
+
+                            <p class="summary-note">
+                                Final product prices,
+                                availability and delivery
+                                charges must be confirmed
+                                before the order is accepted.
+                            </p>
+
+
+                            <!-- Edit Shopping Cart -->
+                            <a href="cart.html"
+                               class="summary-continue-link">
+
+                                Edit Shopping Cart
+
+                            </a>
+
+                        </div>
+
+
+                        <!-- Customer Assistance -->
+                        <div class="checkout-help">
+
+                            <h3>
+                                Need Assistance?
+                            </h3>
+
+                            <p>
+                                Have a question about
+                                your order or delivery
+                                information?
+                            </p>
+
+                            <a href="contact.html">
+                                Contact StyleHub
+                            </a>
+
+                        </div>
+
+                    </aside>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================
+             SUPPORT SECTION
+        =================================== -->
+
+        <section class="about-contact-section"
+                 aria-labelledby="checkout-support-heading">
+
+            <div class="section-container">
+
+                <div class="about-contact-container">
+
+                    <p class="section-label">
+                        CUSTOMER SUPPORT
+                    </p>
+
+                    <h2 id="checkout-support-heading">
+                        Questions Before Ordering?
+                    </h2>
+
+                    <p>
+                        Our team can help with information
+                        about available products,
+                        clothing sizes and orders.
+                    </p>
+
+                    <a href="contact.html"
+                       class="btn btn-primary">
+                        Contact Us
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ==================================
+         FOOTER
+    =================================== -->
+
+    <footer class="site-footer">
+
+        <div class="footer-container">
+
+            <!-- Brand Information -->
+            <div class="footer-brand">
+
+                <a href="index.html"
+                   class="footer-logo">
+                    STYLE<span>HUB</span>
+                </a>
+
+                <p>
+                    Discover clothing, everyday essentials
+                    and accessories for your personal style.
+                </p>
+
+            </div>
+
+
+            <!-- Quick Links -->
+            <div class="footer-column">
+
+                <h3>Quick Links</h3>
+
+                <ul>
+                    <li>
+                        <a href="index.html">Home</a>
+                    </li>
+
+                    <li>
+                        <a href="about.html">About Us</a>
+                    </li>
+
+                    <li>
+                        <a href="products.html">Products</a>
+                    </li>
+
+                    <li>
+                        <a href="gallery.html">Gallery</a>
+                    </li>
+                </ul>
+
+            </div>
+
+
+            <!-- Customer Support -->
+            <div class="footer-column">
+
+                <h3>Customer Support</h3>
+
+                <ul>
+                    <li>
+                        <a href="contact.html">
+                            Contact Us
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="cart.html">
+                            Shopping Cart
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="login.html">
+                            My Account
+                        </a>
+                    </li>
+                </ul>
+
+            </div>
+
+
+            <!-- Store Information -->
+            <div class="footer-column">
+
+                <h3>StyleHub</h3>
+
+                <p>
+                    Your destination for modern
+                    everyday fashion.
+                </p>
+
+                <a href="contact.html"
+                   class="footer-contact-link">
+                    Get in Touch
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- Bottom Footer -->
+        <div class="footer-bottom">
+
+            <p>
+                &copy; 2026 StyleHub.
+                All rights reserved.
+            </p>
+
+            <p>
+                StyleHub Clothing Store
+            </p>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>
